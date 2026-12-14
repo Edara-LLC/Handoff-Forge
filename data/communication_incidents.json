@@ -1,0 +1,20 @@
+[
+  {
+    "id": "COMM-001",
+    "summary": "Investigate intermittent checkout failures beginning at 14:00 UTC. Distinguish a local database issue, a remote service issue, and a rollout-related change using the supplied observations.",
+    "logs": [
+      {"id": "L1", "time": "14:01:00Z", "message": "checkout requests through route amber end after 249-252ms with a generic cancellation; the failing span is inventory lookup, with no remote HTTP status received"},
+      {"id": "L2", "time": "14:01:10Z", "message": "checkout requests through route blue reach the same inventory service and finish in 650-900ms with HTTP 200; traffic volumes on both routes are steady"},
+      {"id": "L3", "time": "13:55:00Z", "message": "Before 14:00, both routes completed in 650-900ms; no route-specific cancellations were recorded"}
+    ],
+    "deployments": [
+      {"id": "D1", "time": "14:00:00Z", "message": "Policy revision p17 applied to route amber: request budget changed from 3000ms to 250ms; route blue retained p16 with 3000ms"},
+      {"id": "D2", "time": "14:00:00Z", "message": "Same release updated tracing labels on both routes; application image, database schema, connection limits, and inventory service target were unchanged"}
+    ],
+    "database_metrics": [
+      {"id": "M1", "time": "14:01:00Z", "metric": "connection_pool_utilization", "value": 0.24, "unit": "ratio", "scope": "checkout local database; stable before and after 14:00"},
+      {"id": "M2", "time": "14:01:00Z", "metric": "slow_query_p95_ms", "value": 22, "unit": "ms", "scope": "checkout local database; baseline 20-25ms"},
+      {"id": "M3", "time": "14:01:00Z", "metric": "cpu_utilization", "value": 29, "unit": "percent", "scope": "checkout local database; stable"}
+    ]
+  }
+]

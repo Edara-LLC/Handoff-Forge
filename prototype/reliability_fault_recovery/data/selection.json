@@ -1,0 +1,230 @@
+[
+  {
+    "id": "selection-FR05",
+    "context": {
+      "title": "Read replica monitoring drift",
+      "task": "Prepare a reliability handoff for the reporting replica fleet."
+    },
+    "channels": {
+      "logs": [
+        {
+          "id": "FR05-L1",
+          "claim": "Read logs suggest session retries increased on a reporting replica.",
+          "status": "suspected",
+          "confidence": 57,
+          "qualification": "Only queries with a trace ID were retained."
+        },
+        {
+          "id": "FR05-L2",
+          "claim": "Client pool timeout events were logged for the reporting endpoint.",
+          "status": "confirmed",
+          "confidence": null,
+          "qualification": null
+        }
+      ],
+      "deployment": [
+        {
+          "id": "FR05-D1",
+          "claim": "The reporting connection-pool release passed staging checks.",
+          "status": "confirmed",
+          "confidence": null,
+          "qualification": "Staging did not use a follower in a second region."
+        },
+        {
+          "id": "FR05-D2",
+          "claim": "Production rollout to the reporting fleet remains unverified.",
+          "status": "unknown",
+          "confidence": null,
+          "qualification": null
+        }
+      ],
+      "infrastructure": [
+        {
+          "id": "FR05-I1",
+          "claim": "Reported replica lag reached 17 seconds on the primary monitoring feed.",
+          "status": "confirmed",
+          "confidence": null,
+          "qualification": "The second feed was delayed by two minutes."
+        },
+        {
+          "id": "FR05-I2",
+          "claim": "Storage headroom is estimated at 26 percent.",
+          "status": "suspected",
+          "confidence": 87,
+          "qualification": "The estimate omits two offline volumes."
+        }
+      ]
+    }
+  },
+  {
+    "id": "selection-FR06",
+    "context": {
+      "title": "Sparse audit-event delivery",
+      "task": "Preserve the evidence for coverage of audit-event delivery."
+    },
+    "channels": {
+      "logs": [
+        {
+          "id": "FR06-L1",
+          "claim": "Gateway logs suggest an audit event was dropped by an ingress filter.",
+          "status": "suspected",
+          "confidence": 88,
+          "qualification": "Only one ingress replica retained raw decision logs."
+        },
+        {
+          "id": "FR06-L2",
+          "claim": "An audit event may have been retried by a client.",
+          "status": "suspected",
+          "confidence": null,
+          "qualification": "Client audit identifiers were unavailable."
+        }
+      ],
+      "deployment": [
+        {
+          "id": "FR06-D1",
+          "claim": "The filter update reached the first rollout group.",
+          "status": "confirmed",
+          "confidence": null,
+          "qualification": "The release dashboard has no status for the second group."
+        },
+        {
+          "id": "FR06-D2",
+          "claim": "Rolling back the filter may be compatible with current clients.",
+          "status": "suspected",
+          "confidence": 71,
+          "qualification": "Compatibility requires the original header name to be present."
+        }
+      ],
+      "infrastructure": [
+        {
+          "id": "FR06-I1",
+          "claim": "Audit event throughput fell below the alert threshold on the monitored shard.",
+          "status": "confirmed",
+          "confidence": null,
+          "qualification": null
+        },
+        {
+          "id": "FR06-I2",
+          "claim": "The aggregate volume across all shards is uncertain.",
+          "status": "insufficient_evidence",
+          "confidence": null,
+          "qualification": "The backup shard did not publish volume metrics."
+        }
+      ]
+    }
+  },
+  {
+    "id": "selection-FR07",
+    "context": {
+      "title": "Worker lease renewals",
+      "task": "Consolidate worker-lease evidence with its original uncertainty."
+    },
+    "channels": {
+      "logs": [
+        {
+          "id": "FR07-L1",
+          "claim": "Scheduler logs suggest lease renewals lagged during a leader transition.",
+          "status": "suspected",
+          "confidence": 64,
+          "qualification": "Renewal timestamps are available only on the former leader."
+        },
+        {
+          "id": "FR07-L2",
+          "claim": "Some standby nodes recorded accepted lease renewals.",
+          "status": "confirmed",
+          "confidence": 93,
+          "qualification": "The audit sample covers three of eight standby nodes."
+        }
+      ],
+      "deployment": [
+        {
+          "id": "FR07-D1",
+          "claim": "The scheduler's new deployment status is unconfirmed.",
+          "status": "unknown",
+          "confidence": null,
+          "qualification": "The release job ended before querying active versions."
+        },
+        {
+          "id": "FR07-D2",
+          "claim": "The earlier scheduler version supports the active lease format.",
+          "status": "confirmed",
+          "confidence": null,
+          "qualification": "Compatibility is documented for uncompressed leases only."
+        }
+      ],
+      "infrastructure": [
+        {
+          "id": "FR07-I1",
+          "claim": "A quorum remained available in the observed cluster.",
+          "status": "confirmed",
+          "confidence": null,
+          "qualification": null
+        },
+        {
+          "id": "FR07-I2",
+          "claim": "Renewal service saturation may have peaked near 54 percent.",
+          "status": "suspected",
+          "confidence": 66,
+          "qualification": "The estimate extrapolates from the leader's metrics."
+        }
+      ]
+    }
+  },
+  {
+    "id": "selection-FR08",
+    "context": {
+      "title": "Scheduled report generation backlog",
+      "task": "Prepare an uncertainty-preserving reliability summary of the report queue."
+    },
+    "channels": {
+      "logs": [
+        {
+          "id": "FR08-L1",
+          "claim": "Reporting logs suggest a new job batch entered the backlog.",
+          "status": "suspected",
+          "confidence": 42,
+          "qualification": "The job IDs were sampled at a one-in-five rate."
+        },
+        {
+          "id": "FR08-L2",
+          "claim": "A worker recorded a report serialization exception.",
+          "status": "confirmed",
+          "confidence": null,
+          "qualification": "Only one copy of the exception log was retained."
+        }
+      ],
+      "deployment": [
+        {
+          "id": "FR08-D1",
+          "claim": "Canary deployment records list the report renderer as active.",
+          "status": "confirmed",
+          "confidence": null,
+          "qualification": "The record covers the canary only."
+        },
+        {
+          "id": "FR08-D2",
+          "claim": "Fallback to the earlier renderer may be compatible.",
+          "status": "suspected",
+          "confidence": 76,
+          "qualification": "Fallback requires templates to use the older field set."
+        }
+      ],
+      "infrastructure": [
+        {
+          "id": "FR08-I1",
+          "claim": "The monitoring dashboard reports 940 queued jobs.",
+          "status": "confirmed",
+          "confidence": null,
+          "qualification": "The count excludes jobs with a missing tenant label."
+        },
+        {
+          "id": "FR08-I2",
+          "claim": "Worker utilization in the fallback pool is unknown.",
+          "status": "unknown",
+          "confidence": null,
+          "qualification": null
+        }
+      ]
+    }
+  }
+]

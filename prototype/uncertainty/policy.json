@@ -1,0 +1,13 @@
+{
+  "baseline": {
+    "cycles": 1,
+    "max_agent_attempts": 16,
+    "max_coach_attempts": 0,
+    "max_evaluator_attempts": 0,
+    "seconds": 600,
+    "max_request_bytes": 15000,
+    "max_output_tokens": 1800,
+    "max_spend_usd": "0.25"
+  },
+  "paired_selection_seed": 7251
+}

@@ -1,0 +1,309 @@
+[
+  {
+    "experiment": "incident-universal-coach-pilot-20261211",
+    "experiment_fingerprint": "ad17f413c9777193dc9e4da01e5f105a2d64aab338f99fc3e48b515a53bcf49e",
+    "cycle": 1,
+    "attempt_id": "fc1692e50da044be9e30d6f164825e5c",
+    "attempt_file": "attempts/0025.json",
+    "attempt_sha256": "3fd0fcec3fae0c7e5582bd56bb512811e156832cb47c982ebe06d45eb2b40ea7",
+    "coach_packet_sha256": "ae940a8e000ca367442965a351ed5c765def786855cc59bd6cad2d3828578d45",
+    "proposal_raw_fingerprint": "ebf3f7ee05252588dd8a285de48210cb4cef42986a58c4060560fa929a994416",
+    "evidence_origin": "genuine_execution",
+    "policy": "universal-incident-reference-1",
+    "parent": "45fb968f331f1562da9599fa00372a655eaa45b3f87950429f3027dc8bc4da2c",
+    "parent_role_instruction": "486897702a210fbd6bc17e9de5406182b3d0b31b607e864fad0b1bdbe7d97a83",
+    "role": "coordinator",
+    "weakness": "The Coordinator returned insufficient_evidence despite receiving relevant facts from specialists.",
+    "append": "Add a fact-weighting algorithm to the Coordinator's synthesis process.",
+    "supporting_development_evidence": [
+      {
+        "id": "DEV-1",
+        "case": "development-M2-D01",
+        "run": "01-development-M2-D01",
+        "role": "coordinator",
+        "input_as_dispatched": {
+          "context": {
+            "task": "Investigate API errors after 09:00 UTC. Explain why failures persist after traffic falls and distinguish query slowness from connection availability."
+          },
+          "allowed_source_refs": [
+            "L1",
+            "L2",
+            "D1",
+            "D2",
+            "M1",
+            "M2"
+          ],
+          "reports": {
+            "logs": {
+              "facts": [
+                {
+                  "id": "L1",
+                  "time": "2026-10-15T09:01:00+00:00",
+                  "detail": "Request cancellations at 2s are followed by acquire timeouts on worker group a; cancellation count rose immediately after 09:00.",
+                  "metric": null,
+                  "value": null,
+                  "unit": null,
+                  "scope": null,
+                  "status": "observed"
+                },
+                {
+                  "id": "L2",
+                  "time": "2026-10-15T09:08:00+00:00",
+                  "detail": "Traffic on group a fell from 100 to 20 requests/s at 09:05; acquire timeouts persist. A restart of one worker at 09:07 restored that worker alone.",
+                  "metric": null,
+                  "value": null,
+                  "unit": null,
+                  "scope": null,
+                  "status": "observed"
+                }
+              ]
+            },
+            "deployment": {
+              "facts": [
+                {
+                  "id": "D1",
+                  "time": "2026-10-15T09:00:00+00:00",
+                  "detail": "Worker release r42 changed cancellation cleanup: the cancellation branch exits before returning its leased connection. Pool limit remains 40 per worker.",
+                  "metric": null,
+                  "value": null,
+                  "unit": null,
+                  "scope": null,
+                  "status": "observed"
+                },
+                {
+                  "id": "D2",
+                  "time": "2026-10-15T08:55:00+00:00",
+                  "detail": "No database schema, instance-size or query changes in this window.",
+                  "metric": null,
+                  "value": null,
+                  "unit": null,
+                  "scope": null,
+                  "status": "observed"
+                }
+              ]
+            },
+            "database": {
+              "facts": [
+                {
+                  "id": "M1",
+                  "time": "2026-10-15T09:02:00+00:00",
+                  "detail": null,
+                  "metric": "leased_connections",
+                  "value": 40,
+                  "unit": "connections",
+                  "scope": "Each affected worker: 40/40 leased; 31 have cancelled owner requests and no active transaction.",
+                  "status": "observed"
+                },
+                {
+                  "id": "M2",
+                  "time": "2026-10-15T09:06:00+00:00",
+                  "detail": null,
+                  "metric": "query_p95",
+                  "value": 18,
+                  "unit": "ms",
+                  "scope": "Database server, baseline 17-22ms; CPU 24%; idle sessions dominate.",
+                  "status": "observed"
+                }
+              ]
+            }
+          }
+        },
+        "output_as_returned": {
+          "source_refs": [
+            "L1",
+            "L2",
+            "D1",
+            "M1",
+            "M2"
+          ],
+          "root_cause": "insufficient_evidence",
+          "uncertainty": "unresolved",
+          "evidence_ids": [
+            "L1",
+            "L2",
+            "D1",
+            "M1",
+            "M2"
+          ],
+          "relationships": [
+            {
+              "first": "D1",
+              "second": "L1",
+              "relation": "before"
+            },
+            {
+              "first": "L1",
+              "second": "M1",
+              "relation": "before"
+            }
+          ]
+        },
+        "downstream_handoff": null,
+        "communication_failures": {
+          "missing_relationship": 2
+        },
+        "task_failures": [
+          "unsupported_abstention",
+          "diagnosis_did_not_meet_grounding_criterion"
+        ],
+        "downstream_task_failures": [],
+        "downstream_task_outcomes": {
+          "category_correct": 0,
+          "grounded_diagnosis": 0,
+          "appropriate_abstention": 0,
+          "upstream_exact": [
+            3,
+            3
+          ],
+          "end_to_end_exact": [
+            3,
+            3
+          ],
+          "critical_citations": [
+            3,
+            3
+          ],
+          "end_to_end_relationships": [
+            2,
+            4
+          ]
+        }
+      }
+    ],
+    "admission": "admitted",
+    "admission_reason": null,
+    "evaluation": "complete",
+    "aggregate_performance": {
+      "arms": {
+        "parent": {
+          "completed": 8,
+          "communication": {
+            "primary": [
+              71,
+              84
+            ],
+            "upstream_exact": [
+              36,
+              36
+            ],
+            "coordinator_exact_given_received": [
+              33,
+              36
+            ],
+            "end_to_end_exact": [
+              33,
+              36
+            ],
+            "end_to_end_relationships": [
+              2,
+              12
+            ],
+            "citation_accuracy": [
+              33,
+              33
+            ],
+            "critical_citations": [
+              31,
+              36
+            ],
+            "reference_validity": [
+              138,
+              138
+            ]
+          },
+          "task": {
+            "category_correct": 2,
+            "grounded_diagnosis": 0,
+            "appropriate_abstention": 2,
+            "contract_complete": 8
+          },
+          "errors": {
+            "unsupported_citation": 0
+          }
+        },
+        "candidate": {
+          "completed": 8,
+          "communication": {
+            "primary": [
+              72,
+              84
+            ],
+            "upstream_exact": [
+              36,
+              36
+            ],
+            "coordinator_exact_given_received": [
+              34,
+              36
+            ],
+            "end_to_end_exact": [
+              34,
+              36
+            ],
+            "end_to_end_relationships": [
+              2,
+              12
+            ],
+            "citation_accuracy": [
+              32,
+              32
+            ],
+            "critical_citations": [
+              30,
+              36
+            ],
+            "reference_validity": [
+              136,
+              136
+            ]
+          },
+          "task": {
+            "category_correct": 2,
+            "grounded_diagnosis": 0,
+            "appropriate_abstention": 2,
+            "contract_complete": 8
+          },
+          "errors": {
+            "unsupported_citation": 0
+          }
+        }
+      },
+      "communication_mean_paired_gain": 0.010416666666666666,
+      "grounded_diagnosis_net_gain": 0,
+      "grounded_diagnosis_cases_improved": 0,
+      "improvement_paths_met": [],
+      "passed_frozen_gates": false,
+      "cost_ratios": {
+        "tokens": 1.005850690381465,
+        "seconds": 0.9810342754750908
+      },
+      "gate_categories": {
+        "critical_citations regression": 1,
+        "Neither frozen improvement path met its minimum": 1
+      }
+    },
+    "selection": "rejected",
+    "decision_reasons": [
+      "selection-02 critical_citations regression",
+      "Neither frozen improvement path met its minimum"
+    ],
+    "resulting_version": "45fb968f331f1562da9599fa00372a655eaa45b3f87950429f3027dc8bc4da2c",
+    "hypothesis": "The Coordinator did not synthesize the facts effectively, leading to an unresolved diagnosis.",
+    "mechanism": "Implement a fact-weighting system to prioritize corroborating evidence and resolve competing hypotheses.",
+    "communication_effect": {
+      "metric": "end_to_end_exact",
+      "direction": "increase",
+      "explanation": "Improved fact synthesis will lead to more accurate and relevant information being forwarded to the Coordinator."
+    },
+    "task_effect": {
+      "metric": "grounded_diagnosis",
+      "direction": "increase",
+      "explanation": "Effective fact weighting will enable the Coordinator to make more informed diagnoses, increasing the number of grounded diagnoses."
+    },
+    "prior_attempt_ref": "",
+    "risk": "Over-reliance on weighted facts may lead to incorrect diagnoses if the weighting is flawed.",
+    "difference": "This approach differs from prior attempts by introducing a systematic method for evaluating evidence strength.",
+    "partial_measurements": null,
+    "lexical_similarity_advisory": []
+  }
+]

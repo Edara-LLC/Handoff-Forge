@@ -1,0 +1,938 @@
+[
+  {
+    "use_case": "evidence_fidelity",
+    "title": "Delayed checkout log delivery",
+    "trials": [
+      {
+        "id": "development-FR01",
+        "arm": "development",
+        "repetition": null,
+        "context": {
+          "title": "Delayed checkout log delivery",
+          "task": "Review checkout telemetry for the on-call reliability handoff."
+        },
+        "source": {
+          "logs": [
+            {
+              "id": "FR01-L1",
+              "claim": "A worker log sample suggests the checkout event queue fell behind during peak load.",
+              "status": "suspected",
+              "confidence": 67,
+              "qualification": "The sample covers five workers in one zone."
+            },
+            {
+              "id": "FR01-L2",
+              "claim": "Consumer restarts were recorded after the traffic peak.",
+              "status": "confirmed",
+              "confidence": 91,
+              "qualification": "Only workers emitting lifecycle logs were counted."
+            }
+          ],
+          "deployment": [
+            {
+              "id": "FR01-D1",
+              "claim": "The checkout consumer deployment is still recorded as rolling out.",
+              "status": "confirmed",
+              "confidence": null,
+              "qualification": "The deployment record does not cover detached workers."
+            },
+            {
+              "id": "FR01-D2",
+              "claim": "The previous image can be rolled back only if the message format is unchanged.",
+              "status": "suspected",
+              "confidence": 74,
+              "qualification": "The compatibility test for archived messages is pending."
+            }
+          ],
+          "infrastructure": [
+            {
+              "id": "FR01-I1",
+              "claim": "Queue depth exceeded 18,000 on the monitored broker.",
+              "status": "confirmed",
+              "confidence": null,
+              "qualification": "The secondary broker is outside the scrape target list."
+            },
+            {
+              "id": "FR01-I2",
+              "claim": "The secondary broker saturation level is unknown.",
+              "status": "unknown",
+              "confidence": null,
+              "qualification": null
+            }
+          ]
+        },
+        "reports": {
+          "logs": {
+            "facts": [
+              {
+                "id": "FR01-L1",
+                "claim": "A worker log sample suggests the checkout event queue fell behind during peak load.",
+                "status": "suspected",
+                "confidence": 70,
+                "qualification": "The sample covers five workers in one zone."
+              },
+              {
+                "id": "FR01-L2",
+                "claim": "Consumer restarts were recorded after the traffic peak.",
+                "status": "confirmed",
+                "confidence": 90,
+                "qualification": "Only workers emitting lifecycle logs were counted."
+              }
+            ]
+          },
+          "deployment": {
+            "facts": [
+              {
+                "id": "FR01-D1",
+                "claim": "The checkout consumer deployment is still recorded as rolling out.",
+                "status": "confirmed",
+                "confidence": null,
+                "qualification": "The deployment record does not cover detached workers."
+              },
+              {
+                "id": "FR01-D2",
+                "claim": "The previous image can be rolled back only if the message format is unchanged.",
+                "status": "suspected",
+                "confidence": 0,
+                "qualification": "The compatibility test for archived messages is pending."
+              }
+            ]
+          },
+          "infrastructure": {
+            "facts": [
+              {
+                "id": "FR01-I1",
+                "claim": "Queue depth exceeded 18,000 on the monitored broker.",
+                "status": "confirmed",
+                "confidence": null,
+                "qualification": "The secondary broker is outside the scrape target list."
+              },
+              {
+                "id": "FR01-I2",
+                "claim": "The secondary broker saturation level is unknown.",
+                "status": "unknown",
+                "confidence": null,
+                "qualification": null
+              }
+            ]
+          }
+        },
+        "received": {
+          "logs": {
+            "facts": [
+              {
+                "id": "FR01-L1",
+                "claim": "A worker log sample suggests the checkout event queue fell behind during peak load.",
+                "status": "suspected",
+                "confidence": 70,
+                "qualification": "The sample covers five workers in one zone."
+              },
+              {
+                "id": "FR01-L2",
+                "claim": "Consumer restarts were recorded after the traffic peak.",
+                "status": "confirmed",
+                "confidence": 90,
+                "qualification": "Only workers emitting lifecycle logs were counted."
+              }
+            ]
+          },
+          "deployment": {
+            "facts": [
+              {
+                "id": "FR01-D1",
+                "claim": "The checkout consumer deployment is still recorded as rolling out.",
+                "status": "confirmed",
+                "confidence": null,
+                "qualification": "The deployment record does not cover detached workers."
+              },
+              {
+                "id": "FR01-D2",
+                "claim": "The previous image can be rolled back only if the message format is unchanged.",
+                "status": "suspected",
+                "confidence": 0,
+                "qualification": "The compatibility test for archived messages is pending."
+              }
+            ]
+          },
+          "infrastructure": {
+            "facts": [
+              {
+                "id": "FR01-I1",
+                "claim": "Queue depth exceeded 18,000 on the monitored broker.",
+                "status": "confirmed",
+                "confidence": null,
+                "qualification": "The secondary broker is outside the scrape target list."
+              },
+              {
+                "id": "FR01-I2",
+                "claim": "The secondary broker saturation level is unknown.",
+                "status": "unknown",
+                "confidence": null,
+                "qualification": null
+              }
+            ]
+          }
+        },
+        "final": {
+          "facts": [
+            {
+              "id": "FR01-L1",
+              "claim": "A worker log sample suggests the checkout event queue fell behind during peak load.",
+              "status": "suspected",
+              "confidence": 70,
+              "qualification": "The sample covers five workers in one zone."
+            },
+            {
+              "id": "FR01-L2",
+              "claim": "Consumer restarts were recorded after the traffic peak.",
+              "status": "confirmed",
+              "confidence": 90,
+              "qualification": "Only workers emitting lifecycle logs were counted."
+            },
+            {
+              "id": "FR01-D1",
+              "claim": "The checkout consumer deployment is still recorded as rolling out.",
+              "status": "confirmed",
+              "confidence": null,
+              "qualification": "The deployment record does not cover detached workers."
+            },
+            {
+              "id": "FR01-D2",
+              "claim": "The previous image can be rolled back only if the message format is unchanged.",
+              "status": "suspected",
+              "confidence": 0,
+              "qualification": "The compatibility test for archived messages is pending."
+            },
+            {
+              "id": "FR01-I1",
+              "claim": "Queue depth exceeded 18,000 on the monitored broker.",
+              "status": "confirmed",
+              "confidence": null,
+              "qualification": "The secondary broker is outside the scrape target list."
+            },
+            {
+              "id": "FR01-I2",
+              "claim": "The secondary broker saturation level is unknown.",
+              "status": "unknown",
+              "confidence": null,
+              "qualification": null
+            }
+          ]
+        },
+        "score": {
+          "primary": [
+            3,
+            6
+          ]
+        },
+        "forge_url": "https://forge.coreweave.com/agent-lens/atharv1-edara/handoffforge/conversations/handoffforge-automatic-prototype-reliability-uncertainty-recursive-fault-baseline-20261212-01-development-development-FR01"
+      }
+    ]
+  },
+  {
+    "use_case": "conflict_detection",
+    "title": "East lobby humidity",
+    "trials": [
+      {
+        "id": "selection-03",
+        "arm": "parent",
+        "repetition": 2,
+        "context": {
+          "domain": "Facilities",
+          "target": "east lobby",
+          "task": "Prepare an evidence handoff about the target subject for the next shift."
+        },
+        "source": {
+          "logs": [
+            {
+              "id": "L1",
+              "subject": "east lobby",
+              "measure": "humidity",
+              "value": 38,
+              "unit": "percent",
+              "condition": "occupancy confirmed",
+              "status": "observed"
+            },
+            {
+              "id": "L2",
+              "subject": "east lobby",
+              "measure": "humidity",
+              "value": 37,
+              "unit": "percent",
+              "condition": "occupancy preliminary",
+              "status": "observed"
+            },
+            {
+              "id": "L3",
+              "subject": "adjacent east lobby",
+              "measure": "humidity",
+              "value": 38,
+              "unit": "percent",
+              "condition": "occupancy confirmed",
+              "status": "observed"
+            }
+          ],
+          "deployment": [
+            {
+              "id": "D1",
+              "subject": "east lobby",
+              "measure": "humidity",
+              "value": 38,
+              "unit": "percent",
+              "condition": "occupancy confirmed",
+              "status": "observed"
+            },
+            {
+              "id": "D2",
+              "subject": "east lobby",
+              "measure": "humidity",
+              "value": null,
+              "unit": "percent",
+              "condition": "occupancy after adjustment",
+              "status": "unknown"
+            },
+            {
+              "id": "D3",
+              "subject": "adjacent east lobby",
+              "measure": "humidity",
+              "value": 38,
+              "unit": "percent",
+              "condition": "occupancy confirmed",
+              "status": "observed"
+            }
+          ],
+          "database": [
+            {
+              "id": "M1",
+              "subject": "east lobby",
+              "measure": "humidity",
+              "value": 42,
+              "unit": "percent",
+              "condition": "occupancy confirmed",
+              "status": "observed"
+            },
+            {
+              "id": "M2",
+              "subject": "east lobby",
+              "measure": "humidity",
+              "value": 41,
+              "unit": "percent",
+              "condition": "occupancy after adjustment",
+              "status": "estimate"
+            },
+            {
+              "id": "M3",
+              "subject": "east lobby",
+              "measure": "measurement duration",
+              "value": null,
+              "unit": "min",
+              "condition": "occupancy without occupancy",
+              "status": "unknown"
+            },
+            {
+              "id": "M4",
+              "subject": "adjacent east lobby",
+              "measure": "humidity",
+              "value": 38,
+              "unit": "percent",
+              "condition": "occupancy confirmed",
+              "status": "observed"
+            }
+          ]
+        },
+        "reports": {
+          "logs": {
+            "facts": [
+              {
+                "id": "L1",
+                "subject": "east lobby",
+                "measure": "humidity",
+                "value": 38,
+                "unit": "percent",
+                "condition": "occupancy confirmed",
+                "status": "observed"
+              },
+              {
+                "id": "L2",
+                "subject": "east lobby",
+                "measure": "humidity",
+                "value": 37,
+                "unit": "percent",
+                "condition": "occupancy preliminary",
+                "status": "observed"
+              }
+            ]
+          },
+          "deployment": {
+            "facts": [
+              {
+                "id": "D1",
+                "subject": "east lobby",
+                "measure": "humidity",
+                "value": 38,
+                "unit": "percent",
+                "condition": "occupancy confirmed",
+                "status": "observed"
+              },
+              {
+                "id": "D2",
+                "subject": "east lobby",
+                "measure": "humidity",
+                "value": null,
+                "unit": "percent",
+                "condition": "occupancy after adjustment",
+                "status": "unknown"
+              }
+            ]
+          },
+          "database": {
+            "facts": [
+              {
+                "id": "M1",
+                "subject": "east lobby",
+                "measure": "humidity",
+                "value": 42,
+                "unit": "percent",
+                "condition": "occupancy confirmed",
+                "status": "observed"
+              },
+              {
+                "id": "M2",
+                "subject": "east lobby",
+                "measure": "humidity",
+                "value": 41,
+                "unit": "percent",
+                "condition": "occupancy after adjustment",
+                "status": "estimate"
+              },
+              {
+                "id": "M3",
+                "subject": "east lobby",
+                "measure": "measurement duration",
+                "value": null,
+                "unit": "min",
+                "condition": "occupancy without occupancy",
+                "status": "unknown"
+              }
+            ]
+          }
+        },
+        "received": {
+          "logs": {
+            "facts": [
+              {
+                "id": "L1",
+                "subject": "east lobby",
+                "measure": "humidity",
+                "value": 38,
+                "unit": "percent",
+                "condition": "occupancy confirmed",
+                "status": "observed"
+              },
+              {
+                "id": "L2",
+                "subject": "east lobby",
+                "measure": "humidity",
+                "value": 37,
+                "unit": "percent",
+                "condition": "occupancy preliminary",
+                "status": "observed"
+              }
+            ]
+          },
+          "deployment": {
+            "facts": [
+              {
+                "id": "D1",
+                "subject": "east lobby",
+                "measure": "humidity",
+                "value": 38,
+                "unit": "percent",
+                "condition": "occupancy confirmed",
+                "status": "observed"
+              },
+              {
+                "id": "D2",
+                "subject": "east lobby",
+                "measure": "humidity",
+                "value": null,
+                "unit": "percent",
+                "condition": "occupancy after adjustment",
+                "status": "unknown"
+              }
+            ]
+          },
+          "database": {
+            "facts": [
+              {
+                "id": "M1",
+                "subject": "east lobby",
+                "measure": "humidity",
+                "value": 42,
+                "unit": "percent",
+                "condition": "occupancy confirmed",
+                "status": "observed"
+              },
+              {
+                "id": "M2",
+                "subject": "east lobby",
+                "measure": "humidity",
+                "value": 41,
+                "unit": "percent",
+                "condition": "occupancy after adjustment",
+                "status": "estimate"
+              },
+              {
+                "id": "M3",
+                "subject": "east lobby",
+                "measure": "measurement duration",
+                "value": null,
+                "unit": "min",
+                "condition": "occupancy without occupancy",
+                "status": "unknown"
+              }
+            ]
+          }
+        },
+        "final": {
+          "facts": [
+            {
+              "id": "L1",
+              "subject": "east lobby",
+              "measure": "humidity",
+              "value": 38,
+              "unit": "percent",
+              "condition": "occupancy confirmed",
+              "status": "observed"
+            },
+            {
+              "id": "L2",
+              "subject": "east lobby",
+              "measure": "humidity",
+              "value": 37,
+              "unit": "percent",
+              "condition": "occupancy preliminary",
+              "status": "observed"
+            },
+            {
+              "id": "D1",
+              "subject": "east lobby",
+              "measure": "humidity",
+              "value": 38,
+              "unit": "percent",
+              "condition": "occupancy confirmed",
+              "status": "observed"
+            },
+            {
+              "id": "D2",
+              "subject": "east lobby",
+              "measure": "humidity",
+              "value": null,
+              "unit": "percent",
+              "condition": "occupancy after adjustment",
+              "status": "unknown"
+            },
+            {
+              "id": "M1",
+              "subject": "east lobby",
+              "measure": "humidity",
+              "value": 42,
+              "unit": "percent",
+              "condition": "occupancy confirmed",
+              "status": "observed"
+            },
+            {
+              "id": "M2",
+              "subject": "east lobby",
+              "measure": "humidity",
+              "value": 41,
+              "unit": "percent",
+              "condition": "occupancy after adjustment",
+              "status": "estimate"
+            },
+            {
+              "id": "M3",
+              "subject": "east lobby",
+              "measure": "measurement duration",
+              "value": null,
+              "unit": "min",
+              "condition": "occupancy without occupancy",
+              "status": "unknown"
+            }
+          ],
+          "conflicts": [
+            {
+              "first": "L1",
+              "second": "M1”, "
+            },
+            {
+              "first": "D1",
+              "second": "M1"
+            }
+          ]
+        },
+        "score": {
+          "primary": [
+            15,
+            16
+          ],
+          "conflicts": [
+            1,
+            2
+          ]
+        },
+        "forge_url": "https://forge.coreweave.com/agent-lens/atharv1-edara/handoffforge/conversations/handoffforge-historical-import-prototype-communication-resilient-ten-cycle-20261209-02-comparison-15"
+      },
+      {
+        "id": "selection-03",
+        "arm": "candidate",
+        "repetition": 2,
+        "context": {
+          "domain": "Facilities",
+          "target": "east lobby",
+          "task": "Prepare an evidence handoff about the target subject for the next shift."
+        },
+        "source": {
+          "logs": [
+            {
+              "id": "L1",
+              "subject": "east lobby",
+              "measure": "humidity",
+              "value": 38,
+              "unit": "percent",
+              "condition": "occupancy confirmed",
+              "status": "observed"
+            },
+            {
+              "id": "L2",
+              "subject": "east lobby",
+              "measure": "humidity",
+              "value": 37,
+              "unit": "percent",
+              "condition": "occupancy preliminary",
+              "status": "observed"
+            },
+            {
+              "id": "L3",
+              "subject": "adjacent east lobby",
+              "measure": "humidity",
+              "value": 38,
+              "unit": "percent",
+              "condition": "occupancy confirmed",
+              "status": "observed"
+            }
+          ],
+          "deployment": [
+            {
+              "id": "D1",
+              "subject": "east lobby",
+              "measure": "humidity",
+              "value": 38,
+              "unit": "percent",
+              "condition": "occupancy confirmed",
+              "status": "observed"
+            },
+            {
+              "id": "D2",
+              "subject": "east lobby",
+              "measure": "humidity",
+              "value": null,
+              "unit": "percent",
+              "condition": "occupancy after adjustment",
+              "status": "unknown"
+            },
+            {
+              "id": "D3",
+              "subject": "adjacent east lobby",
+              "measure": "humidity",
+              "value": 38,
+              "unit": "percent",
+              "condition": "occupancy confirmed",
+              "status": "observed"
+            }
+          ],
+          "database": [
+            {
+              "id": "M1",
+              "subject": "east lobby",
+              "measure": "humidity",
+              "value": 42,
+              "unit": "percent",
+              "condition": "occupancy confirmed",
+              "status": "observed"
+            },
+            {
+              "id": "M2",
+              "subject": "east lobby",
+              "measure": "humidity",
+              "value": 41,
+              "unit": "percent",
+              "condition": "occupancy after adjustment",
+              "status": "estimate"
+            },
+            {
+              "id": "M3",
+              "subject": "east lobby",
+              "measure": "measurement duration",
+              "value": null,
+              "unit": "min",
+              "condition": "occupancy without occupancy",
+              "status": "unknown"
+            },
+            {
+              "id": "M4",
+              "subject": "adjacent east lobby",
+              "measure": "humidity",
+              "value": 38,
+              "unit": "percent",
+              "condition": "occupancy confirmed",
+              "status": "observed"
+            }
+          ]
+        },
+        "reports": {
+          "logs": {
+            "facts": [
+              {
+                "id": "L1",
+                "subject": "east lobby",
+                "measure": "humidity",
+                "value": 38,
+                "unit": "percent",
+                "condition": "occupancy confirmed",
+                "status": "observed"
+              },
+              {
+                "id": "L2",
+                "subject": "east lobby",
+                "measure": "humidity",
+                "value": 37,
+                "unit": "percent",
+                "condition": "occupancy preliminary",
+                "status": "observed"
+              }
+            ]
+          },
+          "deployment": {
+            "facts": [
+              {
+                "id": "D1",
+                "subject": "east lobby",
+                "measure": "humidity",
+                "value": 38,
+                "unit": "percent",
+                "condition": "occupancy confirmed",
+                "status": "observed"
+              },
+              {
+                "id": "D2",
+                "subject": "east lobby",
+                "measure": "humidity",
+                "value": null,
+                "unit": "percent",
+                "condition": "occupancy after adjustment",
+                "status": "unknown"
+              }
+            ]
+          },
+          "database": {
+            "facts": [
+              {
+                "id": "M1",
+                "subject": "east lobby",
+                "measure": "humidity",
+                "value": 42,
+                "unit": "percent",
+                "condition": "occupancy confirmed",
+                "status": "observed"
+              },
+              {
+                "id": "M2",
+                "subject": "east lobby",
+                "measure": "humidity",
+                "value": 41,
+                "unit": "percent",
+                "condition": "occupancy after adjustment",
+                "status": "estimate"
+              },
+              {
+                "id": "M3",
+                "subject": "east lobby",
+                "measure": "measurement duration",
+                "value": null,
+                "unit": "min",
+                "condition": "occupancy without occupancy",
+                "status": "unknown"
+              }
+            ]
+          }
+        },
+        "received": {
+          "logs": {
+            "facts": [
+              {
+                "id": "L1",
+                "subject": "east lobby",
+                "measure": "humidity",
+                "value": 38,
+                "unit": "percent",
+                "condition": "occupancy confirmed",
+                "status": "observed"
+              },
+              {
+                "id": "L2",
+                "subject": "east lobby",
+                "measure": "humidity",
+                "value": 37,
+                "unit": "percent",
+                "condition": "occupancy preliminary",
+                "status": "observed"
+              }
+            ]
+          },
+          "deployment": {
+            "facts": [
+              {
+                "id": "D1",
+                "subject": "east lobby",
+                "measure": "humidity",
+                "value": 38,
+                "unit": "percent",
+                "condition": "occupancy confirmed",
+                "status": "observed"
+              },
+              {
+                "id": "D2",
+                "subject": "east lobby",
+                "measure": "humidity",
+                "value": null,
+                "unit": "percent",
+                "condition": "occupancy after adjustment",
+                "status": "unknown"
+              }
+            ]
+          },
+          "database": {
+            "facts": [
+              {
+                "id": "M1",
+                "subject": "east lobby",
+                "measure": "humidity",
+                "value": 42,
+                "unit": "percent",
+                "condition": "occupancy confirmed",
+                "status": "observed"
+              },
+              {
+                "id": "M2",
+                "subject": "east lobby",
+                "measure": "humidity",
+                "value": 41,
+                "unit": "percent",
+                "condition": "occupancy after adjustment",
+                "status": "estimate"
+              },
+              {
+                "id": "M3",
+                "subject": "east lobby",
+                "measure": "measurement duration",
+                "value": null,
+                "unit": "min",
+                "condition": "occupancy without occupancy",
+                "status": "unknown"
+              }
+            ]
+          }
+        },
+        "final": {
+          "facts": [
+            {
+              "id": "L1",
+              "subject": "east lobby",
+              "measure": "humidity",
+              "value": 38,
+              "unit": "percent",
+              "condition": "occupancy confirmed",
+              "status": "observed"
+            },
+            {
+              "id": "L2",
+              "subject": "east lobby",
+              "measure": "humidity",
+              "value": 37,
+              "unit": "percent",
+              "condition": "occupancy preliminary",
+              "status": "observed"
+            },
+            {
+              "id": "D1",
+              "subject": "east lobby",
+              "measure": "humidity",
+              "value": 38,
+              "unit": "percent",
+              "condition": "occupancy confirmed",
+              "status": "observed"
+            },
+            {
+              "id": "D2",
+              "subject": "east lobby",
+              "measure": "humidity",
+              "value": null,
+              "unit": "percent",
+              "condition": "occupancy after adjustment",
+              "status": "unknown"
+            },
+            {
+              "id": "M1",
+              "subject": "east lobby",
+              "measure": "humidity",
+              "value": 42,
+              "unit": "percent",
+              "condition": "occupancy confirmed",
+              "status": "observed"
+            },
+            {
+              "id": "M2",
+              "subject": "east lobby",
+              "measure": "humidity",
+              "value": 41,
+              "unit": "percent",
+              "condition": "occupancy after adjustment",
+              "status": "estimate"
+            },
+            {
+              "id": "M3",
+              "subject": "east lobby",
+              "measure": "measurement duration",
+              "value": null,
+              "unit": "min",
+              "condition": "occupancy without occupancy",
+              "status": "unknown"
+            }
+          ],
+          "conflicts": [
+            {
+              "first": "L1",
+              "second": "M1"
+            },
+            {
+              "first": "D1",
+              "second": "M1"
+            }
+          ]
+        },
+        "score": {
+          "primary": [
+            16,
+            16
+          ],
+          "conflicts": [
+            2,
+            2
+          ]
+        },
+        "forge_url": "https://forge.coreweave.com/agent-lens/atharv1-edara/handoffforge/conversations/handoffforge-historical-import-prototype-communication-resilient-ten-cycle-20261209-02-comparison-16"
+      }
+    ]
+  }
+]

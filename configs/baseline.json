@@ -1,0 +1,10 @@
+{
+  "name": "baseline-v1",
+  "protocol_version": "1.0.0",
+  "prompts": {
+    "logs": "../prompts/logs.txt",
+    "deployment": "../prompts/deployment.txt",
+    "database": "../prompts/database.txt",
+    "coordinator": "../prompts/coordinator.txt"
+  }
+}

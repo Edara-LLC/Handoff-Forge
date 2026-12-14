@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "handoffforge"
+version = "0.1.0"
+description = "A recursive multi-agent communication harness"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+tracing = ["coreweave==0.1.0b0"]
+
+[tool.setuptools.packages.find]
+where = ["src"]

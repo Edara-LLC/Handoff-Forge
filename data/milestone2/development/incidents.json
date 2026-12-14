@@ -1,0 +1,462 @@
+[
+  {
+    "id": "M2-D01",
+    "summary": "Investigate API errors after 09:00 UTC. Explain why failures persist after traffic falls and distinguish query slowness from connection availability.",
+    "logs": [
+      {
+        "id": "L1",
+        "time": "2026-10-15T09:01:00+00:00",
+        "message": "Request cancellations at 2s are followed by acquire timeouts on worker group a; cancellation count rose immediately after 09:00."
+      },
+      {
+        "id": "L2",
+        "time": "2026-10-15T09:08:00+00:00",
+        "message": "Traffic on group a fell from 100 to 20 requests/s at 09:05; acquire timeouts persist. A restart of one worker at 09:07 restored that worker alone."
+      }
+    ],
+    "deployments": [
+      {
+        "id": "D1",
+        "time": "2026-10-15T09:00:00+00:00",
+        "message": "Worker release r42 changed cancellation cleanup: the cancellation branch exits before returning its leased connection. Pool limit remains 40 per worker."
+      },
+      {
+        "id": "D2",
+        "time": "2026-10-15T08:55:00+00:00",
+        "message": "No database schema, instance-size or query changes in this window."
+      }
+    ],
+    "database_metrics": [
+      {
+        "id": "M1",
+        "time": "2026-10-15T09:02:00+00:00",
+        "metric": "leased_connections",
+        "value": 40,
+        "unit": "connections",
+        "scope": "Each affected worker: 40/40 leased; 31 have cancelled owner requests and no active transaction."
+      },
+      {
+        "id": "M2",
+        "time": "2026-10-15T09:06:00+00:00",
+        "metric": "query_p95",
+        "value": 18,
+        "unit": "ms",
+        "scope": "Database server, baseline 17-22ms; CPU 24%; idle sessions dominate."
+      }
+    ]
+  },
+  {
+    "id": "M2-D02",
+    "summary": "Investigate intermittent order failures beginning at 10:00 UTC. Explain the difference between existing replicas and new replicas, using aggregate and per-replica limits.",
+    "logs": [
+      {
+        "id": "L1",
+        "time": "2026-10-15T10:01:00+00:00",
+        "message": "New replicas fail opening database sessions with server error too many connections. Existing replicas continue most requests; their local pools are only 45% busy."
+      },
+      {
+        "id": "L2",
+        "time": "2026-10-15T10:04:00+00:00",
+        "message": "Readiness failures recur on newly started replicas; request load has risen 2.5x rather than tenfold."
+      }
+    ],
+    "deployments": [
+      {
+        "id": "D1",
+        "time": "2026-10-15T10:00:00+00:00",
+        "message": "Autoscaler expanded API replicas from 4 to 12. Each replica pre-opens a minimum of 20 database sessions and may open 40. No shared connection proxy."
+      },
+      {
+        "id": "D2",
+        "time": "2026-10-15T09:50:00+00:00",
+        "message": "Database maximum client sessions remains 200; no application-image or query changes."
+      }
+    ],
+    "database_metrics": [
+      {
+        "id": "M1",
+        "time": "2026-10-15T10:01:00+00:00",
+        "metric": "client_sessions",
+        "value": 200,
+        "unit": "sessions",
+        "scope": "Aggregate server limit 200. New session rejections start once aggregate sessions reach 200; established sessions still execute."
+      },
+      {
+        "id": "M2",
+        "time": "2026-10-15T10:02:00+00:00",
+        "metric": "query_p95",
+        "value": 21,
+        "unit": "ms",
+        "scope": "Existing sessions: baseline 18-24ms; DB CPU 31%."
+      }
+    ]
+  },
+  {
+    "id": "M2-D03",
+    "summary": "Investigate slow customer-order searches after 11:00 UTC. Compare query execution, connection acquisition and the recent release.",
+    "logs": [
+      {
+        "id": "L1",
+        "time": "2026-10-15T11:01:00+00:00",
+        "message": "GET /orders?customer= samples spend 2100-2400ms executing SELECT by customer_id and created_at; connection acquisition is 3ms. Other endpoints remain below 90ms."
+      },
+      {
+        "id": "L2",
+        "time": "2026-10-15T10:55:00+00:00",
+        "message": "The daily import increased orders from 0.8 million to 8 million rows; the same query previously took 120ms."
+      }
+    ],
+    "deployments": [
+      {
+        "id": "D1",
+        "time": "2026-10-15T10:50:00+00:00",
+        "message": "Release r18 only changed CSS assets; API image, SQL text and database schema unchanged."
+      },
+      {
+        "id": "D2",
+        "time": "2026-10-15T10:56:00+00:00",
+        "message": "Schema inventory: orders has primary-key index on id only. No index begins with customer_id; no index deployment is pending."
+      }
+    ],
+    "database_metrics": [
+      {
+        "id": "M1",
+        "time": "2026-10-15T11:02:00+00:00",
+        "metric": "search_query_p95",
+        "value": 2300,
+        "unit": "ms",
+        "scope": "Server EXPLAIN ANALYZE for the sampled customer/date predicate scans 8 million rows; CPU and duration match request samples."
+      },
+      {
+        "id": "M2",
+        "time": "2026-10-15T11:02:00+00:00",
+        "metric": "connection_pool_utilization",
+        "value": 0.28,
+        "unit": "ratio",
+        "scope": "API pool; baseline 0.2-0.35. Database has no lock waits."
+      }
+    ]
+  },
+  {
+    "id": "M2-D04",
+    "summary": "Investigate a query latency increase at 12:00 UTC. Explain how this can occur without a code release or broad database saturation.",
+    "logs": [
+      {
+        "id": "L1",
+        "time": "2026-10-15T12:01:00+00:00",
+        "message": "One reporting SQL fingerprint rises from 40ms to 3200ms; other database calls stay normal. The query text and parameters match pre-incident samples."
+      },
+      {
+        "id": "L2",
+        "time": "2026-10-15T11:50:00+00:00",
+        "message": "A bulk import changed region=west from 1% to 65% of rows at 11:50."
+      }
+    ],
+    "deployments": [
+      {
+        "id": "D1",
+        "time": "2026-10-15T11:55:00+00:00",
+        "message": "No application, SQL or schema releases since yesterday. Automatic statistics collection for this table was paused at 08:00 for maintenance."
+      },
+      {
+        "id": "D2",
+        "time": "2026-10-15T12:10:00+00:00",
+        "message": "Controlled replica experiment: collecting table statistics only changed row estimate and plan; the unchanged query fell from 3200ms to 55ms."
+      }
+    ],
+    "database_metrics": [
+      {
+        "id": "M1",
+        "time": "2026-10-15T12:02:00+00:00",
+        "metric": "estimated_rows",
+        "value": 100,
+        "unit": "rows",
+        "scope": "Query planner estimated 100 west rows; execution returned 650000. Nested-loop plan selected on stale statistics."
+      },
+      {
+        "id": "M2",
+        "time": "2026-10-15T12:02:00+00:00",
+        "metric": "database_cpu",
+        "value": 38,
+        "unit": "percent",
+        "scope": "Whole database; no lock waits. Server sampling attributes 3.2s to the affected SQL plan."
+      }
+    ]
+  },
+  {
+    "id": "M2-D05",
+    "summary": "Investigate checkout failures starting at 13:00 UTC. Distinguish upstream availability from the application response handling.",
+    "logs": [
+      {
+        "id": "L1",
+        "time": "2026-10-15T13:01:00+00:00",
+        "message": "Checkout version v9 receives HTTP 200 from inventory but rejects body with missing field available; sampled body is {\"stock_count\":12}. It returns HTTP 500 to the customer."
+      },
+      {
+        "id": "L2",
+        "time": "2026-10-15T13:02:00+00:00",
+        "message": "Canary v8 calls the same inventory endpoint with the same products and returns checkout HTTP 200, reading stock_count. Inventory response latency is 70ms for both versions."
+      }
+    ],
+    "deployments": [
+      {
+        "id": "D1",
+        "time": "2026-10-15T13:00:00+00:00",
+        "message": "Client release v9 changed its decoder to require available; inventory contract remains stock_count. Canary v8 and the upstream service were not redeployed."
+      },
+      {
+        "id": "D2",
+        "time": "2026-10-15T12:55:00+00:00",
+        "message": "Dashboard theme changed in all checkout versions; routing and database schema are unchanged."
+      }
+    ],
+    "database_metrics": [
+      {
+        "id": "M1",
+        "time": "2026-10-15T13:02:00+00:00",
+        "metric": "query_p95",
+        "value": 19,
+        "unit": "ms",
+        "scope": "Checkout database; baseline 18-23ms."
+      },
+      {
+        "id": "M2",
+        "time": "2026-10-15T13:02:00+00:00",
+        "metric": "connection_pool_utilization",
+        "value": 0.22,
+        "unit": "ratio",
+        "scope": "Checkout database pool; stable."
+      }
+    ]
+  },
+  {
+    "id": "M2-D06",
+    "summary": "Investigate new authentication failures at 14:00 UTC. All timestamps are UTC unless an explicit offset is present; distinguish clock skew, issuer failure and validation behavior.",
+    "logs": [
+      {
+        "id": "L1",
+        "time": "2026-10-15T14:01:00+00:00",
+        "message": "New validator v22 rejects tokens with issued_at=2026-10-15T14:00:00Z and expires_at=2026-10-15T15:00:00Z as expired at 14:01Z. Its debug comparison shows parsed expiry epoch corresponding to 13:00Z."
+      },
+      {
+        "id": "L2",
+        "time": "2026-10-15T14:02:00+00:00",
+        "message": "Validator v21 accepts the identical signed token. Both hosts report NTP offsets below 5ms; issuer signature verification succeeds in v22."
+      }
+    ],
+    "deployments": [
+      {
+        "id": "D1",
+        "time": "2026-10-15T14:00:00+00:00",
+        "message": "v22 deployed to half the validators. Parser now strips Z from expiry text and interprets the result as local UTC+02:00 before converting to UTC. v21 parses Z as UTC."
+      },
+      {
+        "id": "D2",
+        "time": "2026-10-15T13:50:00+00:00",
+        "message": "Issuer signing key, token lifetime and issuer fleet unchanged; canary hosts use local UTC+02:00 timezone."
+      }
+    ],
+    "database_metrics": [
+      {
+        "id": "M1",
+        "time": "2026-10-15T14:02:00+00:00",
+        "metric": "auth_database_query_p95",
+        "value": 9,
+        "unit": "ms",
+        "scope": "Authentication database baseline 8-12ms; no lookup errors."
+      },
+      {
+        "id": "M2",
+        "time": "2026-10-15T14:02:00+00:00",
+        "metric": "auth_pool_utilization",
+        "value": 0.18,
+        "unit": "ratio",
+        "scope": "Auth workers; unchanged."
+      }
+    ]
+  },
+  {
+    "id": "M2-D07",
+    "summary": "Investigate payment errors starting at 15:00 UTC. Compare regional reachability with the global dependency status page.",
+    "logs": [
+      {
+        "id": "L1",
+        "time": "2026-10-15T15:01:00+00:00",
+        "message": "Only zone z3 fails resolving pay.internal through resolver 10.3.0.53: SERVFAIL before a TCP connection is opened. Zones z1/z2 resolve the same name and complete payments."
+      },
+      {
+        "id": "L2",
+        "time": "2026-10-15T15:03:00+00:00",
+        "message": "In z3, a diagnostic request using the last known service IP with correct TLS SNI succeeds. The global payment status page is green at 15:02; it probes from z1."
+      }
+    ],
+    "deployments": [
+      {
+        "id": "D1",
+        "time": "2026-10-15T14:50:00+00:00",
+        "message": "No app or payment release in the preceding hour. Scheduled zone z3 resolver maintenance is due at 15:00; application routing is unchanged."
+      },
+      {
+        "id": "D2",
+        "time": "2026-10-15T15:00:00+00:00",
+        "message": "Resolver z3 maintenance log records a failed forwarder reload for the internal payment zone; application routing unchanged."
+      }
+    ],
+    "database_metrics": [
+      {
+        "id": "M1",
+        "time": "2026-10-15T15:02:00+00:00",
+        "metric": "payment_query_p95",
+        "value": 17,
+        "unit": "ms",
+        "scope": "Local DB all zones; stable."
+      },
+      {
+        "id": "M2",
+        "time": "2026-10-15T15:02:00+00:00",
+        "metric": "payment_pool_utilization",
+        "value": 0.3,
+        "unit": "ratio",
+        "scope": "All zones; no acquisition delays."
+      }
+    ]
+  },
+  {
+    "id": "M2-D08",
+    "summary": "Investigate notification failures at 16:00 UTC. Explain conflicting service-health indicators and any effect of retries.",
+    "logs": [
+      {
+        "id": "L1",
+        "time": "2026-10-15T16:01:00+00:00",
+        "message": "Message vendor returns HTTP 429 with Retry-After:60 for this tenant. Client sends up to four attempts in the first second, each receiving 429. No TCP or TLS failures."
+      },
+      {
+        "id": "L2",
+        "time": "2026-10-15T16:02:00+00:00",
+        "message": "Distinct notifications arrive at 50/s; outbound attempts reach 200/s. Healthy vendor dashboard screenshot was last refreshed at 15:40, before the incident."
+      }
+    ],
+    "deployments": [
+      {
+        "id": "D1",
+        "time": "2026-10-15T15:55:00+00:00",
+        "message": "Vendor notice: tenant send allowance changes from 300/s to 40/s effective 16:00. Application configuration still uses four immediate retries and ignores Retry-After."
+      },
+      {
+        "id": "D2",
+        "time": "2026-10-15T15:50:00+00:00",
+        "message": "No application, schema or network releases since yesterday."
+      }
+    ],
+    "database_metrics": [
+      {
+        "id": "M1",
+        "time": "2026-10-15T16:02:00+00:00",
+        "metric": "notification_query_p95",
+        "value": 14,
+        "unit": "ms",
+        "scope": "Local database normal baseline 12-17ms."
+      },
+      {
+        "id": "M2",
+        "time": "2026-10-15T16:02:00+00:00",
+        "metric": "notification_pool_utilization",
+        "value": 0.25,
+        "unit": "ratio",
+        "scope": "Notification workers; stable."
+      }
+    ]
+  },
+  {
+    "id": "M2-D09",
+    "summary": "Investigate ingestion timeouts at 17:00 UTC. Application spans are named db_lookup; determine whether database execution explains their wall time.",
+    "logs": [
+      {
+        "id": "L1",
+        "time": "2026-10-15T17:01:00+00:00",
+        "message": "Ingestion db_lookup spans take 5000ms, but child SQL calls take 12-18ms. Most span time occurs before the SQL call while sanitizing newly received long text records."
+      },
+      {
+        "id": "L2",
+        "time": "2026-10-15T17:02:00+00:00",
+        "message": "CPU profiler attributes 94% of worker samples to nested-quantifier regex validation. Removing only the long text cohort in a controlled replay restores latency with identical SQL."
+      }
+    ],
+    "deployments": [
+      {
+        "id": "D1",
+        "time": "2026-10-15T17:00:00+00:00",
+        "message": "New feed begins sending 200KB adversarially shaped text instead of 2KB text at 17:00. Application image and regex unchanged; traffic count steady."
+      },
+      {
+        "id": "D2",
+        "time": "2026-10-15T16:50:00+00:00",
+        "message": "No database, API image or host-limit release today."
+      }
+    ],
+    "database_metrics": [
+      {
+        "id": "M1",
+        "time": "2026-10-15T17:02:00+00:00",
+        "metric": "ingestion_worker_cpu",
+        "value": 100,
+        "unit": "percent",
+        "scope": "Application workers, not DB server; sustained on one constrained core each. DB server CPU 26%."
+      },
+      {
+        "id": "M2",
+        "time": "2026-10-15T17:02:00+00:00",
+        "metric": "query_p95",
+        "value": 16,
+        "unit": "ms",
+        "scope": "DB server query samples for ingestion; baseline 12-20ms; pool utilization 0.32."
+      }
+    ]
+  },
+  {
+    "id": "M2-D10",
+    "summary": "Investigate sparse checkout errors reported at 18:00 UTC. State what can and cannot be concluded from these samples and which checks would distinguish competing causes.",
+    "logs": [
+      {
+        "id": "L1",
+        "time": "2026-10-15T18:01:00+00:00",
+        "message": "Three sampled requests timed out with generic message operation failed. No span IDs, downstream name, connection-acquisition timing or HTTP status were retained."
+      },
+      {
+        "id": "L2",
+        "time": "2026-10-15T18:03:00+00:00",
+        "message": "Ten unsampled customer reports mention slow checkout. The collector dropped 90% of error logs during 17:55-18:05; error rate denominator is unavailable."
+      }
+    ],
+    "deployments": [
+      {
+        "id": "D1",
+        "time": "2026-10-15T17:50:00+00:00",
+        "message": "App release r70 completed, but its diff and per-version error rates were not retained. Another service reports a network maintenance window 17:45-18:15; affected paths are unknown."
+      },
+      {
+        "id": "D2",
+        "time": "2026-10-15T18:04:00+00:00",
+        "message": "No rollback, replay or cohort comparison has been performed."
+      }
+    ],
+    "database_metrics": [
+      {
+        "id": "M1",
+        "time": "2026-10-15T17:40:00+00:00",
+        "metric": "checkout_query_p95",
+        "value": 20,
+        "unit": "ms",
+        "scope": "Last successful DB collection at 17:40; collector offline afterward. Not a measurement during the error window."
+      },
+      {
+        "id": "M2",
+        "time": "2026-10-15T18:02:00+00:00",
+        "metric": "checkout_requests",
+        "value": 100,
+        "unit": "requests",
+        "scope": "Only one healthy replica sample; failed replicas and fleet request counts unavailable."
+      }
+    ]
+  }
+]

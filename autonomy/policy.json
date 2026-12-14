@@ -1,0 +1,19 @@
+{
+  "version": "sandbox-1.0",
+  "seed_experiment": "runs/milestone5/proposer-v34-20261203",
+  "case_ids": ["M2-D01", "M2-D02", "M2-D03", "M2-D05", "M2-D08", "M2-D10"],
+  "repetitions": 2,
+  "seed": 41,
+  "permitted_change": "one_role_append_max_1200",
+  "max_cycles": 2,
+  "max_coach_attempts": 2,
+  "max_trials": 48,
+  "max_agent_attempts": 192,
+  "max_evaluator_attempts": 116,
+  "max_calibration_attempts": 16,
+  "max_request_bytes": 100000,
+  "max_output_tokens": 4096,
+  "max_reserved_tokens": 32587200,
+  "seconds": 7200,
+  "thresholds": {"token_ratio": 1.25, "latency_ratio": 2.0}
+}

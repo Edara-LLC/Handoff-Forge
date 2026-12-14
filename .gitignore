@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.venv/
+.python/
+.cache/
+*.egg-info/
+.env*
+!.env.example
+*.env
+node_modules/
+dist/
+dist-competition/
+runs/
+*.zip

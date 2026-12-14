@@ -1,0 +1,6 @@
+{
+  "cycles": 10,
+  "deadline_seconds": 3600,
+  "max_spend_usd": "2.00",
+  "holdout_execution": false
+}

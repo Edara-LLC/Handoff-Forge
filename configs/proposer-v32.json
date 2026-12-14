@@ -1,0 +1,28 @@
+{
+  "version": "3.2.0",
+  "source_experiment": "runs/milestone5/first-live-semantic-20261128",
+  "review_file": "review/milestone5-live-20261128/HUMAN_REVIEW_DRAFT.json",
+  "feedback": {
+    "max_groups": 10,
+    "byte_cap": 49152
+  },
+  "case_ids": [
+    "M2-D01",
+    "M2-D02",
+    "M2-D03",
+    "M2-D05",
+    "M2-D08",
+    "M2-D10"
+  ],
+  "repetitions": 2,
+  "seed": 41,
+  "model": "meta-llama/Llama-3.3-70B-Instruct",
+  "settings": {
+    "base_url": "https://api.inference.wandb.ai/v1",
+    "project": null,
+    "timeout": 180,
+    "max_tokens": 4096,
+    "temperature": 0.2,
+    "top_p": 1.0
+  }
+}

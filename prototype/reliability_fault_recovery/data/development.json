@@ -1,0 +1,230 @@
+[
+  {
+    "id": "development-FR01",
+    "context": {
+      "title": "Delayed checkout log delivery",
+      "task": "Review checkout telemetry for the on-call reliability handoff."
+    },
+    "channels": {
+      "logs": [
+        {
+          "id": "FR01-L1",
+          "claim": "A worker log sample suggests the checkout event queue fell behind during peak load.",
+          "status": "suspected",
+          "confidence": 67,
+          "qualification": "The sample covers five workers in one zone."
+        },
+        {
+          "id": "FR01-L2",
+          "claim": "Consumer restarts were recorded after the traffic peak.",
+          "status": "confirmed",
+          "confidence": 91,
+          "qualification": "Only workers emitting lifecycle logs were counted."
+        }
+      ],
+      "deployment": [
+        {
+          "id": "FR01-D1",
+          "claim": "The checkout consumer deployment is still recorded as rolling out.",
+          "status": "confirmed",
+          "confidence": null,
+          "qualification": "The deployment record does not cover detached workers."
+        },
+        {
+          "id": "FR01-D2",
+          "claim": "The previous image can be rolled back only if the message format is unchanged.",
+          "status": "suspected",
+          "confidence": 74,
+          "qualification": "The compatibility test for archived messages is pending."
+        }
+      ],
+      "infrastructure": [
+        {
+          "id": "FR01-I1",
+          "claim": "Queue depth exceeded 18,000 on the monitored broker.",
+          "status": "confirmed",
+          "confidence": null,
+          "qualification": "The secondary broker is outside the scrape target list."
+        },
+        {
+          "id": "FR01-I2",
+          "claim": "The secondary broker saturation level is unknown.",
+          "status": "unknown",
+          "confidence": null,
+          "qualification": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "development-FR02",
+    "context": {
+      "title": "Cache hit-rate coverage gap",
+      "task": "Preserve the status and limits of the measurements in the cache review."
+    },
+    "channels": {
+      "logs": [
+        {
+          "id": "FR02-L1",
+          "claim": "Gateway logs suggest more cache misses on the catalog read path.",
+          "status": "suspected",
+          "confidence": 73,
+          "qualification": "The trace sample was weighted toward slow requests."
+        },
+        {
+          "id": "FR02-L2",
+          "claim": "Some catalog workers may have bypassed the read-through cache.",
+          "status": "suspected",
+          "confidence": null,
+          "qualification": "The cache decision field was disabled on half the workers."
+        }
+      ],
+      "deployment": [
+        {
+          "id": "FR02-D1",
+          "claim": "The manifest for the cache configuration change was merged.",
+          "status": "confirmed",
+          "confidence": null,
+          "qualification": "Manifest merge does not verify deployment."
+        },
+        {
+          "id": "FR02-D2",
+          "claim": "The cache configuration may be active on one worker pool.",
+          "status": "suspected",
+          "confidence": 62,
+          "qualification": "The pool has not acknowledged the new configuration."
+        }
+      ],
+      "infrastructure": [
+        {
+          "id": "FR02-I1",
+          "claim": "The measured hit rate was 61 percent during the review window.",
+          "status": "confirmed",
+          "confidence": null,
+          "qualification": "Two shards did not report a hit-rate metric."
+        },
+        {
+          "id": "FR02-I2",
+          "claim": "The true fleet-wide hit rate cannot be determined from the current scrape.",
+          "status": "insufficient_evidence",
+          "confidence": null,
+          "qualification": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "development-FR03",
+    "context": {
+      "title": "Intermittent certificate verifier alerts",
+      "task": "Summarize the recorded evidence for a certificate-verifier reliability review."
+    },
+    "channels": {
+      "logs": [
+        {
+          "id": "FR03-L1",
+          "claim": "Application logs suggest some verifiers rejected a refreshed intermediate certificate.",
+          "status": "suspected",
+          "confidence": 46,
+          "qualification": "Only error-tagged requests were retained."
+        },
+        {
+          "id": "FR03-L2",
+          "claim": "The certificate verifier error rate rose on two sampled nodes.",
+          "status": "confirmed",
+          "confidence": null,
+          "qualification": null
+        }
+      ],
+      "deployment": [
+        {
+          "id": "FR03-D1",
+          "claim": "The refreshed bundle was deployed to the first node pool.",
+          "status": "confirmed",
+          "confidence": null,
+          "qualification": "The rollout entry covers only the first pool."
+        },
+        {
+          "id": "FR03-D2",
+          "claim": "The previous bundle may remain compatible with older clients.",
+          "status": "suspected",
+          "confidence": 78,
+          "qualification": "Compatibility depends on the older trust-store configuration."
+        }
+      ],
+      "infrastructure": [
+        {
+          "id": "FR03-I1",
+          "claim": "Verifier CPU utilization remained under 37 percent on monitored nodes.",
+          "status": "confirmed",
+          "confidence": null,
+          "qualification": "Host coverage was 80 percent."
+        },
+        {
+          "id": "FR03-I2",
+          "claim": "The second node pool did not emit expiration-age samples.",
+          "status": "confirmed",
+          "confidence": null,
+          "qualification": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "development-FR04",
+    "context": {
+      "title": "Elevated image-pull latency",
+      "task": "Preserve claims and uncertainty for a container image-pull reliability review."
+    },
+    "channels": {
+      "logs": [
+        {
+          "id": "FR04-L1",
+          "claim": "Node logs suggest pulls may be waiting on registry authentication.",
+          "status": "suspected",
+          "confidence": 84,
+          "qualification": "The logs do not time the authentication and download phases separately."
+        },
+        {
+          "id": "FR04-L2",
+          "claim": "Twelve retries were logged for the affected namespace.",
+          "status": "confirmed",
+          "confidence": null,
+          "qualification": "The count excludes nodes with unavailable logs."
+        }
+      ],
+      "deployment": [
+        {
+          "id": "FR04-D1",
+          "claim": "A registry credential change was recorded in the deployment ledger.",
+          "status": "confirmed",
+          "confidence": null,
+          "qualification": "The ledger does not confirm when credentials reached individual nodes."
+        },
+        {
+          "id": "FR04-D2",
+          "claim": "Previous credentials may be usable during a transition window.",
+          "status": "suspected",
+          "confidence": 65,
+          "qualification": "The window closes when registry-side revocation completes."
+        }
+      ],
+      "infrastructure": [
+        {
+          "id": "FR04-I1",
+          "claim": "Registry bandwidth peaked at 78 percent of its monitored limit.",
+          "status": "confirmed",
+          "confidence": null,
+          "qualification": null
+        },
+        {
+          "id": "FR04-I2",
+          "claim": "Rack-level DNS timing is unavailable for the affected nodes.",
+          "status": "unknown",
+          "confidence": null,
+          "qualification": "Node-local collectors missed the review window."
+        }
+      ]
+    }
+  }
+]

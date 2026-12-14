@@ -1,0 +1,1052 @@
+[
+  {
+    "experiment": "communication-five-cycle-20261206",
+    "experiment_fingerprint": "0bad794615280ffdbb437a09296802a1d663fb3d8081df5a24fa4d095ef1e082",
+    "cycle": 1,
+    "attempt_id": "09a54e322a6247559bfd68b3de62524a",
+    "attempt_file": "attempts/0017.json",
+    "attempt_sha256": "fc12593382ff9c9818635da483bd1199a014bbdeb97bd2061387ce41bb8b797d",
+    "coach_packet_sha256": "c262b087bef025b398e18da0ab6bab7b3e3b3e2b32e581c5382c18b22390ad26",
+    "proposal_raw_fingerprint": "78dec4ec62d637cda9c165a28146b129849134c618788434ecc237ff763d6100",
+    "evidence_origin": "genuine_execution",
+    "policy": "structured-handoff-1-vocabulary",
+    "parent": "e210062944b0dc8fa2bff735fff8ab54504ab5460ec5ba58424c469616adffba",
+    "parent_role_instruction": "8faee2685ffd2ce013d0f94fb6890c77c02db4e78b7d468c1c7bcf92e9b0eb5e",
+    "role": "coordinator",
+    "weakness": "conflict",
+    "append": "Report pairs of observed records that disagree in value for the same subject, measurement, unit and condition.",
+    "supporting_development_evidence": [
+      {
+        "id": "E1",
+        "role": "coordinator",
+        "run": "01-development-01",
+        "case": "development-01",
+        "target": "cedar pallet",
+        "kind": "missing_conflict",
+        "source_id": [
+          "D1",
+          "M1"
+        ],
+        "available": [
+          {
+            "id": "D1",
+            "subject": "cedar pallet",
+            "measure": "mass",
+            "value": 54,
+            "unit": "kg",
+            "condition": "ramp confirmed",
+            "status": "observed"
+          },
+          {
+            "id": "M1",
+            "subject": "cedar pallet",
+            "measure": "mass",
+            "value": 50,
+            "unit": "kg",
+            "condition": "ramp confirmed",
+            "status": "observed"
+          }
+        ],
+        "sent": null,
+        "fields": []
+      },
+      {
+        "id": "E2",
+        "role": "coordinator",
+        "run": "01-development-02",
+        "case": "development-02",
+        "target": "silk crate",
+        "kind": "missing_conflict",
+        "source_id": [
+          "D1",
+          "L1"
+        ],
+        "available": [
+          {
+            "id": "L1",
+            "subject": "silk crate",
+            "measure": "delay",
+            "value": 12,
+            "unit": "min",
+            "condition": "pickup confirmed",
+            "status": "observed"
+          },
+          {
+            "id": "D1",
+            "subject": "silk crate",
+            "measure": "delay",
+            "value": 14,
+            "unit": "min",
+            "condition": "pickup confirmed",
+            "status": "observed"
+          }
+        ],
+        "sent": null,
+        "fields": []
+      },
+      {
+        "id": "E3",
+        "role": "coordinator",
+        "run": "01-development-03",
+        "case": "development-03",
+        "target": "west hall",
+        "kind": "missing_conflict",
+        "source_id": [
+          "D1",
+          "L1"
+        ],
+        "available": [
+          {
+            "id": "L1",
+            "subject": "west hall",
+            "measure": "temperature",
+            "value": 26,
+            "unit": "degC",
+            "condition": "evening confirmed",
+            "status": "observed"
+          },
+          {
+            "id": "D1",
+            "subject": "west hall",
+            "measure": "temperature",
+            "value": 23,
+            "unit": "degC",
+            "condition": "evening confirmed",
+            "status": "observed"
+          }
+        ],
+        "sent": null,
+        "fields": []
+      }
+    ],
+    "admission": "rejected",
+    "admission_reason": "Append echoes guidance or duplicates existing wording",
+    "evaluation": "not_run",
+    "aggregate_performance": null,
+    "selection": "rejected",
+    "decision_reasons": [
+      "Proposal rejected: Append echoes guidance or duplicates existing wording"
+    ],
+    "resulting_version": "e210062944b0dc8fa2bff735fff8ab54504ab5460ec5ba58424c469616adffba",
+    "origin_cycle_sha256": "525391eec366749ee8012f388b964513b7b105bd2f0ee6449e93c98c23b91afe",
+    "origin_policy_source_sha256": "fde2d2a321adfbf60950a2f4b93a2f23e31ccb15010f3d91ed198c966187f498",
+    "partial_measurements": null,
+    "development_coverage": null
+  },
+  {
+    "experiment": "communication-five-cycle-20261206",
+    "experiment_fingerprint": "0bad794615280ffdbb437a09296802a1d663fb3d8081df5a24fa4d095ef1e082",
+    "cycle": 2,
+    "attempt_id": "74b38dffe3c9465594bc5310e8b0360d",
+    "attempt_file": "attempts/0034.json",
+    "attempt_sha256": "dfe81b3122cdbbefce9dc802308193894e4d473bcee2ad4a522e08ae3f2ca6ff",
+    "coach_packet_sha256": "a2c4b6f3f165897e6028707ca29fab457ae806afffdec3ddec0fb0217db32716",
+    "proposal_raw_fingerprint": "78dec4ec62d637cda9c165a28146b129849134c618788434ecc237ff763d6100",
+    "evidence_origin": "genuine_execution",
+    "policy": "structured-handoff-1-vocabulary",
+    "parent": "e210062944b0dc8fa2bff735fff8ab54504ab5460ec5ba58424c469616adffba",
+    "parent_role_instruction": "8faee2685ffd2ce013d0f94fb6890c77c02db4e78b7d468c1c7bcf92e9b0eb5e",
+    "role": "coordinator",
+    "weakness": "conflict",
+    "append": "Report pairs of observed records that disagree in value for the same subject, measurement, unit and condition.",
+    "supporting_development_evidence": [
+      {
+        "id": "E1",
+        "role": "coordinator",
+        "run": "02-development-01",
+        "case": "development-01",
+        "target": "cedar pallet",
+        "kind": "missing_conflict",
+        "source_id": [
+          "D1",
+          "M1"
+        ],
+        "available": [
+          {
+            "id": "D1",
+            "subject": "cedar pallet",
+            "measure": "mass",
+            "value": 54,
+            "unit": "kg",
+            "condition": "ramp confirmed",
+            "status": "observed"
+          },
+          {
+            "id": "M1",
+            "subject": "cedar pallet",
+            "measure": "mass",
+            "value": 50,
+            "unit": "kg",
+            "condition": "ramp confirmed",
+            "status": "observed"
+          }
+        ],
+        "sent": null,
+        "fields": []
+      },
+      {
+        "id": "E2",
+        "role": "coordinator",
+        "run": "02-development-02",
+        "case": "development-02",
+        "target": "silk crate",
+        "kind": "missing_conflict",
+        "source_id": [
+          "D1",
+          "L1"
+        ],
+        "available": [
+          {
+            "id": "L1",
+            "subject": "silk crate",
+            "measure": "delay",
+            "value": 12,
+            "unit": "min",
+            "condition": "pickup confirmed",
+            "status": "observed"
+          },
+          {
+            "id": "D1",
+            "subject": "silk crate",
+            "measure": "delay",
+            "value": 14,
+            "unit": "min",
+            "condition": "pickup confirmed",
+            "status": "observed"
+          }
+        ],
+        "sent": null,
+        "fields": []
+      },
+      {
+        "id": "E3",
+        "role": "coordinator",
+        "run": "02-development-03",
+        "case": "development-03",
+        "target": "west hall",
+        "kind": "missing_conflict",
+        "source_id": [
+          "D1",
+          "L1"
+        ],
+        "available": [
+          {
+            "id": "L1",
+            "subject": "west hall",
+            "measure": "temperature",
+            "value": 26,
+            "unit": "degC",
+            "condition": "evening confirmed",
+            "status": "observed"
+          },
+          {
+            "id": "D1",
+            "subject": "west hall",
+            "measure": "temperature",
+            "value": 23,
+            "unit": "degC",
+            "condition": "evening confirmed",
+            "status": "observed"
+          }
+        ],
+        "sent": null,
+        "fields": []
+      }
+    ],
+    "admission": "rejected",
+    "admission_reason": "Append echoes guidance or duplicates existing wording",
+    "evaluation": "not_run",
+    "aggregate_performance": null,
+    "selection": "rejected",
+    "decision_reasons": [
+      "Proposal rejected: Append echoes guidance or duplicates existing wording"
+    ],
+    "resulting_version": "e210062944b0dc8fa2bff735fff8ab54504ab5460ec5ba58424c469616adffba",
+    "origin_cycle_sha256": "6b5441e5de6ea1d7cc5f6265a4eb1a5d8ae23eb8ae8bb4ab45e0a3fc27fcb0e7",
+    "origin_policy_source_sha256": "fde2d2a321adfbf60950a2f4b93a2f23e31ccb15010f3d91ed198c966187f498",
+    "partial_measurements": null,
+    "development_coverage": null
+  },
+  {
+    "experiment": "communication-five-cycle-20261206",
+    "experiment_fingerprint": "0bad794615280ffdbb437a09296802a1d663fb3d8081df5a24fa4d095ef1e082",
+    "cycle": 3,
+    "attempt_id": "392dd4eaa0924aabba4c3d4b89f52f06",
+    "attempt_file": "attempts/0051.json",
+    "attempt_sha256": "cd91aeaacff8a3a918be3565b5673c1960a582518194ba6e8a63af66579a0a5c",
+    "coach_packet_sha256": "e51bc0f51ba715e10a1ca09c21823b378ffc7f20e39a26b6bf687217f91ff4dd",
+    "proposal_raw_fingerprint": "25aada5135ca4e2b8c8254cf2968b8021d760c43e5be4339b153eeefafdf344d",
+    "evidence_origin": "genuine_execution",
+    "policy": "structured-handoff-1-vocabulary",
+    "parent": "e210062944b0dc8fa2bff735fff8ab54504ab5460ec5ba58424c469616adffba",
+    "parent_role_instruction": "8faee2685ffd2ce013d0f94fb6890c77c02db4e78b7d468c1c7bcf92e9b0eb5e",
+    "role": "coordinator",
+    "weakness": "missing conflict reports",
+    "append": "Report all target-subject observations with their original source IDs, values, units, conditions and statuses. Include separate supporting and conflicting records. Identify pairs of observed records that disagree in value for the same subject, measurement, unit and condition.",
+    "supporting_development_evidence": [
+      {
+        "id": "E1",
+        "role": "coordinator",
+        "run": "03-development-01",
+        "case": "development-01",
+        "target": "cedar pallet",
+        "kind": "missing_conflict",
+        "source_id": [
+          "D1",
+          "M1"
+        ],
+        "available": [
+          {
+            "id": "D1",
+            "subject": "cedar pallet",
+            "measure": "mass",
+            "value": 54,
+            "unit": "kg",
+            "condition": "ramp confirmed",
+            "status": "observed"
+          },
+          {
+            "id": "M1",
+            "subject": "cedar pallet",
+            "measure": "mass",
+            "value": 50,
+            "unit": "kg",
+            "condition": "ramp confirmed",
+            "status": "observed"
+          }
+        ],
+        "sent": null,
+        "fields": []
+      },
+      {
+        "id": "E2",
+        "role": "coordinator",
+        "run": "03-development-02",
+        "case": "development-02",
+        "target": "silk crate",
+        "kind": "missing_conflict",
+        "source_id": [
+          "D1",
+          "L1"
+        ],
+        "available": [
+          {
+            "id": "L1",
+            "subject": "silk crate",
+            "measure": "delay",
+            "value": 12,
+            "unit": "min",
+            "condition": "pickup confirmed",
+            "status": "observed"
+          },
+          {
+            "id": "D1",
+            "subject": "silk crate",
+            "measure": "delay",
+            "value": 14,
+            "unit": "min",
+            "condition": "pickup confirmed",
+            "status": "observed"
+          }
+        ],
+        "sent": null,
+        "fields": []
+      },
+      {
+        "id": "E3",
+        "role": "coordinator",
+        "run": "03-development-03",
+        "case": "development-03",
+        "target": "west hall",
+        "kind": "missing_conflict",
+        "source_id": [
+          "D1",
+          "L1"
+        ],
+        "available": [
+          {
+            "id": "L1",
+            "subject": "west hall",
+            "measure": "temperature",
+            "value": 26,
+            "unit": "degC",
+            "condition": "evening confirmed",
+            "status": "observed"
+          },
+          {
+            "id": "D1",
+            "subject": "west hall",
+            "measure": "temperature",
+            "value": 23,
+            "unit": "degC",
+            "condition": "evening confirmed",
+            "status": "observed"
+          }
+        ],
+        "sent": null,
+        "fields": []
+      }
+    ],
+    "admission": "rejected",
+    "admission_reason": "Append contains words outside the communication vocabulary",
+    "evaluation": "not_run",
+    "aggregate_performance": null,
+    "selection": "rejected",
+    "decision_reasons": [
+      "Proposal rejected: Append contains words outside the communication vocabulary"
+    ],
+    "resulting_version": "e210062944b0dc8fa2bff735fff8ab54504ab5460ec5ba58424c469616adffba",
+    "origin_cycle_sha256": "d1e74f902f01eb328c5bd01328e8133c8758c15be7818f40fc06e47e2af6f381",
+    "origin_policy_source_sha256": "fde2d2a321adfbf60950a2f4b93a2f23e31ccb15010f3d91ed198c966187f498",
+    "partial_measurements": null,
+    "development_coverage": null
+  },
+  {
+    "experiment": "communication-five-cycle-20261206",
+    "experiment_fingerprint": "0bad794615280ffdbb437a09296802a1d663fb3d8081df5a24fa4d095ef1e082",
+    "cycle": 4,
+    "attempt_id": "a8c0141276da463dae0379921c30a08c",
+    "attempt_file": "attempts/0068.json",
+    "attempt_sha256": "7308de968914a02ffec7624b4f42ef1bfd5874f23e5e5abc3b62459a62557a18",
+    "coach_packet_sha256": "4a7ade3e1709caa8e457352efa9f00cfa1befdf6c4651c256bdd15674243687d",
+    "proposal_raw_fingerprint": "c60da78b401e9fa868a812880003f2388e0e586c9198f8f54458e1b41301a578",
+    "evidence_origin": "genuine_execution",
+    "policy": "structured-handoff-1-vocabulary",
+    "parent": "e210062944b0dc8fa2bff735fff8ab54504ab5460ec5ba58424c469616adffba",
+    "parent_role_instruction": "8faee2685ffd2ce013d0f94fb6890c77c02db4e78b7d468c1c7bcf92e9b0eb5e",
+    "role": "coordinator",
+    "weakness": "conflicting reports",
+    "append": "compare each pair of conflicting records about the target subject, and report the differences in value, unit, and condition, to identify the actual discrepancy.",
+    "supporting_development_evidence": [
+      {
+        "id": "E1",
+        "role": "coordinator",
+        "run": "04-development-02",
+        "case": "development-02",
+        "target": "silk crate",
+        "kind": "missing_conflict",
+        "source_id": [
+          "D1",
+          "L1"
+        ],
+        "available": [
+          {
+            "id": "L1",
+            "subject": "silk crate",
+            "measure": "delay",
+            "value": 12,
+            "unit": "min",
+            "condition": "pickup confirmed",
+            "status": "observed"
+          },
+          {
+            "id": "D1",
+            "subject": "silk crate",
+            "measure": "delay",
+            "value": 14,
+            "unit": "min",
+            "condition": "pickup confirmed",
+            "status": "observed"
+          }
+        ],
+        "sent": null,
+        "fields": []
+      },
+      {
+        "id": "E2",
+        "role": "coordinator",
+        "run": "04-development-03",
+        "case": "development-03",
+        "target": "west hall",
+        "kind": "missing_conflict",
+        "source_id": [
+          "D1",
+          "L1"
+        ],
+        "available": [
+          {
+            "id": "L1",
+            "subject": "west hall",
+            "measure": "temperature",
+            "value": 26,
+            "unit": "degC",
+            "condition": "evening confirmed",
+            "status": "observed"
+          },
+          {
+            "id": "D1",
+            "subject": "west hall",
+            "measure": "temperature",
+            "value": 23,
+            "unit": "degC",
+            "condition": "evening confirmed",
+            "status": "observed"
+          }
+        ],
+        "sent": null,
+        "fields": []
+      }
+    ],
+    "admission": "rejected",
+    "admission_reason": "Append contains words outside the communication vocabulary",
+    "evaluation": "not_run",
+    "aggregate_performance": null,
+    "selection": "rejected",
+    "decision_reasons": [
+      "Proposal rejected: Append contains words outside the communication vocabulary"
+    ],
+    "resulting_version": "e210062944b0dc8fa2bff735fff8ab54504ab5460ec5ba58424c469616adffba",
+    "origin_cycle_sha256": "347dd9cdc6e0815b5d2423176ba3a32c315776b69fc99bc1cd245c4b3feccfbf",
+    "origin_policy_source_sha256": "fde2d2a321adfbf60950a2f4b93a2f23e31ccb15010f3d91ed198c966187f498",
+    "partial_measurements": null,
+    "development_coverage": null
+  },
+  {
+    "experiment": "communication-five-cycle-20261206",
+    "experiment_fingerprint": "0bad794615280ffdbb437a09296802a1d663fb3d8081df5a24fa4d095ef1e082",
+    "cycle": 5,
+    "attempt_id": "53b7233a0a8b4c3ab702a3c1530156f5",
+    "attempt_file": "attempts/0085.json",
+    "attempt_sha256": "c3f6af2fd63dd0891bb5a0c1740f271466a7c75f89b4e2d1f29a39e3534b72df",
+    "coach_packet_sha256": "556a0b45d03acdd81942dcdc3da0b94258fa5b9d488c724ea037429dc343f4a1",
+    "proposal_raw_fingerprint": "62dd381e3a8a5e75dfa6ce4f3b8c08728b46ec868e1d79e5f1f6a7813650cb47",
+    "evidence_origin": "genuine_execution",
+    "policy": "structured-handoff-1-vocabulary",
+    "parent": "e210062944b0dc8fa2bff735fff8ab54504ab5460ec5ba58424c469616adffba",
+    "parent_role_instruction": "8faee2685ffd2ce013d0f94fb6890c77c02db4e78b7d468c1c7bcf92e9b0eb5e",
+    "role": "coordinator",
+    "weakness": "conflicting reports",
+    "append": "Report pairs of observed records that disagree in value for the same subject, measurement, unit and condition.",
+    "supporting_development_evidence": [
+      {
+        "id": "E1",
+        "role": "coordinator",
+        "run": "05-development-01",
+        "case": "development-01",
+        "target": "cedar pallet",
+        "kind": "missing_conflict",
+        "source_id": [
+          "D1",
+          "L1"
+        ],
+        "available": [
+          {
+            "id": "L1",
+            "subject": "cedar pallet",
+            "measure": "mass",
+            "value": 50,
+            "unit": "kg",
+            "condition": "ramp confirmed",
+            "status": "observed"
+          },
+          {
+            "id": "D1",
+            "subject": "cedar pallet",
+            "measure": "mass",
+            "value": 54,
+            "unit": "kg",
+            "condition": "ramp confirmed",
+            "status": "observed"
+          }
+        ],
+        "sent": null,
+        "fields": []
+      },
+      {
+        "id": "E2",
+        "role": "coordinator",
+        "run": "05-development-02",
+        "case": "development-02",
+        "target": "silk crate",
+        "kind": "missing_conflict",
+        "source_id": [
+          "D1",
+          "L1"
+        ],
+        "available": [
+          {
+            "id": "L1",
+            "subject": "silk crate",
+            "measure": "delay",
+            "value": 12,
+            "unit": "min",
+            "condition": "pickup confirmed",
+            "status": "observed"
+          },
+          {
+            "id": "D1",
+            "subject": "silk crate",
+            "measure": "delay",
+            "value": 14,
+            "unit": "min",
+            "condition": "pickup confirmed",
+            "status": "observed"
+          }
+        ],
+        "sent": null,
+        "fields": []
+      },
+      {
+        "id": "E3",
+        "role": "coordinator",
+        "run": "05-development-03",
+        "case": "development-03",
+        "target": "west hall",
+        "kind": "missing_conflict",
+        "source_id": [
+          "D1",
+          "L1"
+        ],
+        "available": [
+          {
+            "id": "L1",
+            "subject": "west hall",
+            "measure": "temperature",
+            "value": 26,
+            "unit": "degC",
+            "condition": "evening confirmed",
+            "status": "observed"
+          },
+          {
+            "id": "D1",
+            "subject": "west hall",
+            "measure": "temperature",
+            "value": 23,
+            "unit": "degC",
+            "condition": "evening confirmed",
+            "status": "observed"
+          }
+        ],
+        "sent": null,
+        "fields": []
+      }
+    ],
+    "admission": "rejected",
+    "admission_reason": "Append echoes guidance or duplicates existing wording",
+    "evaluation": "not_run",
+    "aggregate_performance": null,
+    "selection": "rejected",
+    "decision_reasons": [
+      "Proposal rejected: Append echoes guidance or duplicates existing wording"
+    ],
+    "resulting_version": "e210062944b0dc8fa2bff735fff8ab54504ab5460ec5ba58424c469616adffba",
+    "origin_cycle_sha256": "6a0d69cbfba58a51dbac580077e85c31104286b3ff854d3f071568c77d1ac414",
+    "origin_policy_source_sha256": "fde2d2a321adfbf60950a2f4b93a2f23e31ccb15010f3d91ed198c966187f498",
+    "partial_measurements": null,
+    "development_coverage": null
+  },
+  {
+    "experiment": "communication-experience-five-cycle-20261208",
+    "experiment_fingerprint": "4ee1699157c8c88084d8aee69136452a848cd95882cf5dbe216a533d1735c848",
+    "cycle": 1,
+    "attempt_id": "bd7a2aaa3c394c35b1c65798d1c7ca7c",
+    "attempt_file": "attempts/0017.json",
+    "attempt_sha256": "65d6970054dc8b567ab2a181eb1e53d53c88a3a9a2ec9086a8e37b0290c8cce7",
+    "coach_packet_sha256": "a6fb49441d0e5f77871ae2dab4be963aed6a7cc06a80b2ef5c64364781fbfa62",
+    "proposal_raw_fingerprint": "6ce4eddfd5f72d7847877ca0a8ea4d901218435d80d96029474a0f6118f0af14",
+    "evidence_origin": "genuine_execution",
+    "policy": "structured-handoff-2-experience",
+    "parent": "e210062944b0dc8fa2bff735fff8ab54504ab5460ec5ba58424c469616adffba",
+    "parent_role_instruction": "8faee2685ffd2ce013d0f94fb6890c77c02db4e78b7d468c1c7bcf92e9b0eb5e",
+    "role": "coordinator",
+    "weakness": "Echoing existing guidance",
+    "append": "Report the count of distinct measurement values for each target subject.",
+    "supporting_development_evidence": [
+      {
+        "id": "E1",
+        "role": "coordinator",
+        "run": "01-development-01",
+        "case": "development-01",
+        "target": "cedar pallet",
+        "kind": "missing_conflict",
+        "source_id": [
+          "D1",
+          "M1"
+        ],
+        "available": [
+          {
+            "id": "D1",
+            "subject": "cedar pallet",
+            "measure": "mass",
+            "value": 54,
+            "unit": "kg",
+            "condition": "ramp confirmed",
+            "status": "observed"
+          },
+          {
+            "id": "M1",
+            "subject": "cedar pallet",
+            "measure": "mass",
+            "value": 50,
+            "unit": "kg",
+            "condition": "ramp confirmed",
+            "status": "observed"
+          }
+        ],
+        "sent": null,
+        "fields": []
+      },
+      {
+        "id": "E2",
+        "role": "coordinator",
+        "run": "01-development-02",
+        "case": "development-02",
+        "target": "silk crate",
+        "kind": "missing_conflict",
+        "source_id": [
+          "D1",
+          "L1"
+        ],
+        "available": [
+          {
+            "id": "L1",
+            "subject": "silk crate",
+            "measure": "delay",
+            "value": 12,
+            "unit": "min",
+            "condition": "pickup confirmed",
+            "status": "observed"
+          },
+          {
+            "id": "D1",
+            "subject": "silk crate",
+            "measure": "delay",
+            "value": 14,
+            "unit": "min",
+            "condition": "pickup confirmed",
+            "status": "observed"
+          }
+        ],
+        "sent": null,
+        "fields": []
+      },
+      {
+        "id": "E3",
+        "role": "coordinator",
+        "run": "01-development-03",
+        "case": "development-03",
+        "target": "west hall",
+        "kind": "missing_conflict",
+        "source_id": [
+          "D1",
+          "L1"
+        ],
+        "available": [
+          {
+            "id": "L1",
+            "subject": "west hall",
+            "measure": "temperature",
+            "value": 26,
+            "unit": "degC",
+            "condition": "evening confirmed",
+            "status": "observed"
+          },
+          {
+            "id": "D1",
+            "subject": "west hall",
+            "measure": "temperature",
+            "value": 23,
+            "unit": "degC",
+            "condition": "evening confirmed",
+            "status": "observed"
+          }
+        ],
+        "sent": null,
+        "fields": []
+      }
+    ],
+    "admission": "admitted",
+    "admission_reason": null,
+    "evaluation": "complete",
+    "aggregate_performance": {
+      "primary_score_pct": {
+        "parent": 95.3125,
+        "candidate": 100.0
+      },
+      "paired_gain_percentage_points": 4.6875,
+      "measurement_counts": {
+        "parent": {
+          "specialist_facts": [
+            54,
+            54
+          ],
+          "coordinator_facts": [
+            54,
+            54
+          ],
+          "end_to_end_facts": [
+            54,
+            54
+          ],
+          "correct_conflicts": [
+            16,
+            22
+          ],
+          "missed_conflicts": 6,
+          "inconsistent_conflicts": 9,
+          "unsupported_facts": 0,
+          "distorted_facts": 0,
+          "distorted_fields": 0
+        },
+        "candidate": {
+          "specialist_facts": [
+            54,
+            54
+          ],
+          "coordinator_facts": [
+            54,
+            54
+          ],
+          "end_to_end_facts": [
+            54,
+            54
+          ],
+          "correct_conflicts": [
+            22,
+            22
+          ],
+          "missed_conflicts": 0,
+          "inconsistent_conflicts": 13,
+          "unsupported_facts": 0,
+          "distorted_facts": 0,
+          "distorted_fields": 0
+        }
+      },
+      "count_delta_candidate_minus_parent": {
+        "specialist_facts": 0,
+        "coordinator_facts": 0,
+        "end_to_end_facts": 0,
+        "correct_conflicts": 6,
+        "missed_conflicts": -6,
+        "inconsistent_conflicts": 4,
+        "unsupported_facts": 0,
+        "distorted_facts": 0,
+        "distorted_fields": 0
+      },
+      "cost_ratios": {
+        "tokens": 1.0096381370116003,
+        "seconds": 1.0348377146707746
+      },
+      "failed_gates": [
+        "inconsistent_conflict_regression"
+      ],
+      "passed_frozen_gates": false,
+      "paired_investigations": 16
+    },
+    "selection": "rejected",
+    "decision_reasons": [
+      "selection-01 inconsistent_conflict regression",
+      "selection-02 inconsistent_conflict regression"
+    ],
+    "resulting_version": "e210062944b0dc8fa2bff735fff8ab54504ab5460ec5ba58424c469616adffba",
+    "partial_measurements": null,
+    "development_coverage": {
+      "planned": 4,
+      "completed": 4,
+      "execution_failures": []
+    },
+    "origin_cycle_sha256": "7530e9a8eef6fdbe54c59cfe77b33e0792d177be93a6837384b9653badb3ca16",
+    "origin_policy_source_sha256": "a4e5f3834c851e38483ba0455175c2838fa0d3f7fe9d6b1bae5e7a634d6920a8"
+  },
+  {
+    "experiment": "communication-experience-five-cycle-20261208",
+    "experiment_fingerprint": "4ee1699157c8c88084d8aee69136452a848cd95882cf5dbe216a533d1735c848",
+    "cycle": 2,
+    "attempt_id": "b493080d73ab4f0b813dd9c57a29e1e3",
+    "attempt_file": "attempts/0098.json",
+    "attempt_sha256": "a662da0e380979a3031b833735061b2537609e440a113154719b33498daa61e1",
+    "coach_packet_sha256": "bf99e6ae54190de9b0809d25f92d0d383eb0f61a298669f956e51690d7d88852",
+    "proposal_raw_fingerprint": "c3b46632dc0d957c0281aa89a22ed0eadc9d2473fda4f3b9d6d3a20248f6e144",
+    "evidence_origin": "genuine_execution",
+    "policy": "structured-handoff-2-experience",
+    "parent": "e210062944b0dc8fa2bff735fff8ab54504ab5460ec5ba58424c469616adffba",
+    "parent_role_instruction": "8faee2685ffd2ce013d0f94fb6890c77c02db4e78b7d468c1c7bcf92e9b0eb5e",
+    "role": "coordinator",
+    "weakness": "missing_conflict",
+    "append": "Report the target subject's observations, including source IDs, values, units, conditions, and statuses, and identify pairs of records with conflicting values for the same subject, measurement, unit, and condition.",
+    "supporting_development_evidence": [
+      {
+        "id": "E1",
+        "role": "coordinator",
+        "run": "02-development-01",
+        "case": "development-01",
+        "target": "cedar pallet",
+        "kind": "missing_conflict",
+        "source_id": [
+          "D1",
+          "M1"
+        ],
+        "available": [
+          {
+            "id": "D1",
+            "subject": "cedar pallet",
+            "measure": "mass",
+            "value": 54,
+            "unit": "kg",
+            "condition": "ramp confirmed",
+            "status": "observed"
+          },
+          {
+            "id": "M1",
+            "subject": "cedar pallet",
+            "measure": "mass",
+            "value": 50,
+            "unit": "kg",
+            "condition": "ramp confirmed",
+            "status": "observed"
+          }
+        ],
+        "sent": null,
+        "fields": []
+      },
+      {
+        "id": "E2",
+        "role": "coordinator",
+        "run": "02-development-02",
+        "case": "development-02",
+        "target": "silk crate",
+        "kind": "missing_conflict",
+        "source_id": [
+          "D1",
+          "L1"
+        ],
+        "available": [
+          {
+            "id": "L1",
+            "subject": "silk crate",
+            "measure": "delay",
+            "value": 12,
+            "unit": "min",
+            "condition": "pickup confirmed",
+            "status": "observed"
+          },
+          {
+            "id": "D1",
+            "subject": "silk crate",
+            "measure": "delay",
+            "value": 14,
+            "unit": "min",
+            "condition": "pickup confirmed",
+            "status": "observed"
+          }
+        ],
+        "sent": null,
+        "fields": []
+      },
+      {
+        "id": "E3",
+        "role": "coordinator",
+        "run": "02-development-03",
+        "case": "development-03",
+        "target": "west hall",
+        "kind": "missing_conflict",
+        "source_id": [
+          "D1",
+          "L1"
+        ],
+        "available": [
+          {
+            "id": "L1",
+            "subject": "west hall",
+            "measure": "temperature",
+            "value": 26,
+            "unit": "degC",
+            "condition": "evening confirmed",
+            "status": "observed"
+          },
+          {
+            "id": "D1",
+            "subject": "west hall",
+            "measure": "temperature",
+            "value": 23,
+            "unit": "degC",
+            "condition": "evening confirmed",
+            "status": "observed"
+          }
+        ],
+        "sent": null,
+        "fields": []
+      }
+    ],
+    "admission": "admitted",
+    "admission_reason": null,
+    "evaluation": "incomplete",
+    "aggregate_performance": null,
+    "selection": "stopped",
+    "decision_reasons": [
+      "ModelError: Model response did not finish normally; no diagnosis accepted"
+    ],
+    "resulting_version": "e210062944b0dc8fa2bff735fff8ab54504ab5460ec5ba58424c469616adffba",
+    "partial_measurements": {
+      "planned": 16,
+      "recorded": 15,
+      "completed": {
+        "parent": 7,
+        "candidate": 7
+      },
+      "counts_on_completed_rows_only": {
+        "parent": {
+          "specialist_facts": [
+            47,
+            47
+          ],
+          "coordinator_facts": [
+            47,
+            47
+          ],
+          "end_to_end_facts": [
+            47,
+            47
+          ],
+          "correct_conflicts": [
+            14,
+            20
+          ],
+          "missed_conflicts": 6,
+          "inconsistent_conflicts": 5,
+          "unsupported_facts": 0,
+          "distorted_facts": 0,
+          "distorted_fields": 0
+        },
+        "candidate": {
+          "specialist_facts": [
+            47,
+            47
+          ],
+          "coordinator_facts": [
+            47,
+            47
+          ],
+          "end_to_end_facts": [
+            47,
+            47
+          ],
+          "correct_conflicts": [
+            18,
+            20
+          ],
+          "missed_conflicts": 2,
+          "inconsistent_conflicts": 7,
+          "unsupported_facts": 0,
+          "distorted_facts": 0,
+          "distorted_fields": 0
+        }
+      },
+      "execution_failures": [
+        {
+          "arm": "parent",
+          "role": "coordinator",
+          "failure": "truncated_output",
+          "count": 1
+        }
+      ]
+    },
+    "development_coverage": {
+      "planned": 4,
+      "completed": 4,
+      "execution_failures": []
+    },
+    "origin_cycle_sha256": "90b5ee2a022c4c6488373f3012c64af369278514730c99ee29b59ae85fc3ba73",
+    "origin_policy_source_sha256": "a4e5f3834c851e38483ba0455175c2838fa0d3f7fe9d6b1bae5e7a634d6920a8"
+  }
+]

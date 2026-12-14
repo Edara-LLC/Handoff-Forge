@@ -1,0 +1,2 @@
+global-exclude .env .env.* *.env *.pem *.key
+include .env.example

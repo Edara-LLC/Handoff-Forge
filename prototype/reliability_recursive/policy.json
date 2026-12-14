@@ -1,0 +1,7 @@
+{
+  "cycles": 10,
+  "selection_repetitions_per_arm": 2,
+  "seconds": 7200,
+  "max_request_bytes": 60000,
+  "max_spend_usd": "2.00"
+}

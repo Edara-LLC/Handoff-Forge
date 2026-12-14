@@ -1,0 +1,18 @@
+{
+  "cycles": 5,
+  "schedule_seed": 1089,
+  "model": "meta-llama/Llama-3.3-70B-Instruct",
+  "settings": {
+    "base_url": "https://api.inference.wandb.ai/v1",
+    "project": null,
+    "timeout": 180,
+    "max_tokens": 4096,
+    "temperature": 0.2,
+    "top_p": 1.0
+  },
+  "bounds": {
+    "seconds": 7200,
+    "max_request_bytes": 24000,
+    "max_output_tokens": 4096
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "format_version": "1.0.0",
+  "reference": "runs/milestone2-pilot-20261126",
+  "proposal_cases": ["M2-D02"],
+  "failure_categories": ["report_contract_violation"],
+  "case_order": ["M2-D03", "M2-D02", "M2-D10", "M2-D03", "M2-D02", "M2-D10"],
+  "model": "meta-llama/Llama-3.3-70B-Instruct",
+  "provider_settings": {
+    "base_url": "https://api.inference.wandb.ai/v1",
+    "project": null,
+    "timeout": 180,
+    "max_tokens": 4096,
+    "temperature": 0.2,
+    "top_p": 1.0
+  },
+  "budget": {"proposals": 1, "agents": 24, "total": 25},
+  "edit_character_limit": 1200,
+  "thresholds": {"matched_token_ratio": 1.25, "matched_latency_ratio": 2.0}
+}

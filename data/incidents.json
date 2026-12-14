@@ -1,0 +1,76 @@
+[
+  {
+    "id": "INC-001",
+    "summary": "Checkout requests began failing at 10:05 UTC. Investigate the available observations.",
+    "logs": [
+      {"id": "L1", "time": "10:05:03Z", "message": "checkout ERROR connection pool exhausted; timed out waiting 5000ms for a free connection"},
+      {"id": "L2", "time": "10:05:06Z", "message": "checkout HTTP 503 error rate 38%; request latency p95 5200ms"}
+    ],
+    "deployments": [{"id": "D1", "time": "08:00:00Z", "message": "checkout v2.4 deployed two hours before onset; no configuration changes"}],
+    "database_metrics": [
+      {"id": "M1", "time": "10:05:00Z", "metric": "connection_pool_utilization", "value": 1.0, "unit": "ratio"},
+      {"id": "M2", "time": "10:05:00Z", "metric": "cpu_utilization", "value": 31, "unit": "percent"},
+      {"id": "M3", "time": "10:05:00Z", "metric": "slow_query_p95_ms", "value": 45, "unit": "ms"}
+    ]
+  },
+  {
+    "id": "INC-002",
+    "summary": "The authentication service returned errors immediately after its 11:00 UTC release.",
+    "logs": [
+      {"id": "L1", "time": "11:00:04Z", "message": "auth ERROR missing required environment variable JWT_SIGNING_KEY"},
+      {"id": "L2", "time": "11:00:05Z", "message": "auth readiness check failed; newly started pods return HTTP 500"}
+    ],
+    "deployments": [
+      {"id": "D1", "time": "11:00:00Z", "message": "auth v4.7 release removed required JWT_SIGNING_KEY from environment configuration"},
+      {"id": "D2", "time": "11:07:00Z", "message": "auth rollback to v4.6 completed; error rate recovered to baseline"}
+    ],
+    "database_metrics": [{"id": "M1", "time": "11:01:00Z", "metric": "connection_pool_utilization", "value": 0.22, "unit": "ratio"}]
+  },
+  {
+    "id": "INC-003",
+    "summary": "Search latency rose sharply at 12:30 UTC while traffic remained stable.",
+    "logs": [
+      {"id": "L1", "time": "12:30:02Z", "message": "search WARN slow query fingerprint=products_by_category elapsed_ms=8400; sequential scan of products"},
+      {"id": "L2", "time": "12:30:08Z", "message": "search HTTP 200 latency p95 9000ms; no dependency timeout errors"}
+    ],
+    "deployments": [{"id": "D1", "time": "09:00:00Z", "message": "search v1.8 deployed; no deployment or configuration change near 12:30"}],
+    "database_metrics": [
+      {"id": "M1", "time": "12:30:00Z", "metric": "slow_query_p95_ms", "value": 8400, "unit": "ms"},
+      {"id": "M2", "time": "12:30:00Z", "metric": "connection_pool_utilization", "value": 0.43, "unit": "ratio"},
+      {"id": "M3", "time": "12:30:00Z", "metric": "cpu_utilization", "value": 77, "unit": "percent"}
+    ]
+  },
+  {
+    "id": "INC-004",
+    "summary": "Payment submissions started returning gateway errors at 13:15 UTC.",
+    "logs": [
+      {"id": "L1", "time": "13:15:01Z", "message": "payments ERROR upstream bank-gateway timed out after 10000ms; local processing completed in 12ms"},
+      {"id": "L2", "time": "13:15:03Z", "message": "payments WARN upstream bank-gateway timeout count 310/minute; circuit breaker opened"}
+    ],
+    "deployments": [{"id": "D1", "time": "13:00:00Z", "message": "payments v3.2 documentation label updated; running image and configuration unchanged"}],
+    "database_metrics": [
+      {"id": "M1", "time": "13:15:00Z", "metric": "slow_query_p95_ms", "value": 18, "unit": "ms"},
+      {"id": "M2", "time": "13:15:00Z", "metric": "connection_pool_utilization", "value": 0.18, "unit": "ratio"}
+    ]
+  },
+  {
+    "id": "INC-005",
+    "summary": "The report worker repeatedly restarted while processing the daily batch at 14:00 UTC.",
+    "logs": [
+      {"id": "L1", "time": "14:00:12Z", "message": "report-worker terminated: OOMKilled; resident memory 2048MiB at container limit 2048MiB"},
+      {"id": "L2", "time": "14:00:18Z", "message": "report-worker restarted for the sixth time; daily batch retries from checkpoint"}
+    ],
+    "deployments": [{"id": "D1", "time": "06:00:00Z", "message": "report-worker v6.1 deployed; image and memory limits unchanged for seven days"}],
+    "database_metrics": [
+      {"id": "M1", "time": "14:00:00Z", "metric": "cpu_utilization", "value": 28, "unit": "percent"},
+      {"id": "M2", "time": "14:00:00Z", "metric": "slow_query_p95_ms", "value": 34, "unit": "ms"}
+    ]
+  },
+  {
+    "id": "INC-006",
+    "summary": "A customer reported intermittent errors at 15:00 UTC. Telemetry is incomplete.",
+    "logs": [{"id": "L1", "time": "15:00:00Z", "message": "api INFO application started; no request-level error logs available for the reported interval"}],
+    "deployments": [{"id": "D1", "time": "14:58:00Z", "message": "api v2.1 deployed; health checks passing; no other change details available"}],
+    "database_metrics": []
+  }
+]

@@ -1,0 +1,237 @@
+[
+  {
+    "id": "development-R01",
+    "context": {
+      "title": "Gateway retry counters",
+      "task": "Preserve the reported gateway metrics, retry evidence and monitoring limits for the sampled traffic."
+    },
+    "channels": {
+      "logs": [
+        {
+          "id": "R01-L1",
+          "claim": "The gateway logged 124 retry events in the sampled traffic.",
+          "status": "confirmed",
+          "confidence": null,
+          "qualification": "The count covers requests handled by the instrumented gateway pods."
+        },
+        {
+          "id": "R01-L2",
+          "claim": "Several upstream requests may have timed out.",
+          "status": "suspected",
+          "confidence": 72,
+          "qualification": "Timeout-like log text is present, but upstream request IDs are missing."
+        }
+      ],
+      "deployment": [
+        {
+          "id": "R01-D1",
+          "claim": "The release record lists a retry-policy configuration change.",
+          "status": "confirmed",
+          "confidence": null,
+          "qualification": "The record describes the desired configuration."
+        },
+        {
+          "id": "R01-D2",
+          "claim": "Whether the retry-policy change is active on all gateway pods is unknown.",
+          "status": "unknown",
+          "confidence": null,
+          "qualification": "The deployment inventory does not contain pod-level configuration."
+        }
+      ],
+      "infrastructure": [
+        {
+          "id": "R01-I1",
+          "claim": "Gateway CPU usage is estimated at 62% of allocated capacity.",
+          "status": "suspected",
+          "confidence": 85,
+          "qualification": "Estimate uses only nodes reporting CPU samples."
+        },
+        {
+          "id": "R01-I2",
+          "claim": "The monitoring sample is insufficient to estimate retry rates for uninstrumented pods.",
+          "status": "insufficient_evidence",
+          "confidence": null,
+          "qualification": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "development-R02",
+    "context": {
+      "title": "Canary image inventory",
+      "task": "Reconcile source claims about the canary image while preserving their different levels of verification."
+    },
+    "channels": {
+      "logs": [
+        {
+          "id": "R02-L1",
+          "claim": "The canary is running image gateway:2.18.",
+          "status": "suspected",
+          "confidence": 65,
+          "qualification": "The image tag appears in application log labels; the runtime image digest is absent."
+        },
+        {
+          "id": "R02-L2",
+          "claim": "The canary log sample contains eight readiness probe failures.",
+          "status": "confirmed",
+          "confidence": null,
+          "qualification": "The count is limited to the collected sample."
+        }
+      ],
+      "deployment": [
+        {
+          "id": "R02-D1",
+          "claim": "The canary is running image gateway:2.18.",
+          "status": "confirmed",
+          "confidence": null,
+          "qualification": "The canary runtime image digest was checked against the signed image registry."
+        },
+        {
+          "id": "R02-D2",
+          "claim": "The same image on the non-canary pods has not been independently verified.",
+          "status": "unknown",
+          "confidence": null,
+          "qualification": null
+        },
+        {
+          "id": "R02-D3",
+          "claim": "The previous image is compatible with the current configuration only if the optional route-map field remains unset.",
+          "status": "suspected",
+          "confidence": null,
+          "qualification": "Compatibility is conditional on the route-map field; no live rollback test was performed."
+        }
+      ],
+      "infrastructure": [
+        {
+          "id": "R02-I1",
+          "claim": "The canary reports a memory working set of 1.4 GiB.",
+          "status": "confirmed",
+          "confidence": null,
+          "qualification": "The metric covers the canary container, excluding its sidecars."
+        },
+        {
+          "id": "R02-I2",
+          "claim": "The gateway fleet memory estimate is 69% of its configured limit.",
+          "status": "suspected",
+          "confidence": 80,
+          "qualification": "The estimate extrapolates from the sampled nodes."
+        }
+      ]
+    }
+  },
+  {
+    "id": "development-R03",
+    "context": {
+      "title": "Queue worker resource sampling",
+      "task": "Report the queue measurements and distinguish observed values from resource estimates."
+    },
+    "channels": {
+      "logs": [
+        {
+          "id": "R03-L1",
+          "claim": "The worker sample contains 36 queue admission warnings.",
+          "status": "confirmed",
+          "confidence": null,
+          "qualification": null
+        },
+        {
+          "id": "R03-L2",
+          "claim": "Some worker processes may have stopped accepting new tasks.",
+          "status": "suspected",
+          "confidence": 70,
+          "qualification": "The sample contains admission warnings but no process exit records."
+        }
+      ],
+      "deployment": [
+        {
+          "id": "R03-D1",
+          "claim": "The worker release manifest declares a concurrency limit of 16.",
+          "status": "confirmed",
+          "confidence": null,
+          "qualification": "The declaration is not runtime verification."
+        },
+        {
+          "id": "R03-D2",
+          "claim": "The effective concurrency setting on two worker pods is unknown.",
+          "status": "unknown",
+          "confidence": null,
+          "qualification": "Their configuration snapshots are unavailable."
+        }
+      ],
+      "infrastructure": [
+        {
+          "id": "R03-I1",
+          "claim": "Worker memory utilization is estimated at 78% of the configured limit.",
+          "status": "suspected",
+          "confidence": 75,
+          "qualification": "The estimate uses three of five worker pods."
+        },
+        {
+          "id": "R03-I2",
+          "claim": "There is insufficient monitoring coverage to estimate memory utilization for the two unsampled pods.",
+          "status": "insufficient_evidence",
+          "confidence": null,
+          "qualification": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "development-R04",
+    "context": {
+      "title": "Mixed-schema rollback compatibility",
+      "task": "Preserve the rollback compatibility claims and the scope of current monitoring evidence."
+    },
+    "channels": {
+      "logs": [
+        {
+          "id": "R04-L1",
+          "claim": "The log sample contains 19 successful reads using the current record format.",
+          "status": "confirmed",
+          "confidence": null,
+          "qualification": null
+        },
+        {
+          "id": "R04-L2",
+          "claim": "Some readers may accept the optional extension field.",
+          "status": "suspected",
+          "confidence": 60,
+          "qualification": "Reader capabilities were inferred from warning messages; they were not verified."
+        }
+      ],
+      "deployment": [
+        {
+          "id": "R04-D1",
+          "claim": "The older build supports rollback only when no persisted record contains the optional extension field.",
+          "status": "confirmed",
+          "confidence": null,
+          "qualification": "Confirmed in compatibility tests for records without the extension field."
+        },
+        {
+          "id": "R04-D2",
+          "claim": "Whether the extension field is present in all production partitions is unknown.",
+          "status": "unknown",
+          "confidence": null,
+          "qualification": "The inventory covers only the sampled partitions."
+        }
+      ],
+      "infrastructure": [
+        {
+          "id": "R04-I1",
+          "claim": "The storage probe reports 28 GiB of free space on the sampled volume.",
+          "status": "confirmed",
+          "confidence": null,
+          "qualification": "The probe covers one volume."
+        },
+        {
+          "id": "R04-I2",
+          "claim": "There is insufficient monitoring coverage to report storage headroom for every volume.",
+          "status": "insufficient_evidence",
+          "confidence": null,
+          "qualification": null
+        }
+      ]
+    }
+  }
+]

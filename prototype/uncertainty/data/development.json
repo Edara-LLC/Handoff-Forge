@@ -1,0 +1,237 @@
+[
+  {
+    "id": "development-U01",
+    "context": {
+      "title": "Duplicate merchant debit",
+      "task": "Reconcile what the records establish about two card debits reported for a single catering order."
+    },
+    "channels": {
+      "transaction": [
+        {
+          "id": "U01-T1",
+          "claim": "Two settled debits of $184 share the merchant descriptor and a seven-minute window.",
+          "status": "confirmed",
+          "confidence": null,
+          "qualification": null
+        },
+        {
+          "id": "U01-T2",
+          "claim": "Both debits appear linked to the same invoice.",
+          "status": "suspected",
+          "confidence": 80,
+          "qualification": "Based on the merchant descriptor and amount; invoice IDs are absent."
+        }
+      ],
+      "identity": [
+        {
+          "id": "U01-I1",
+          "claim": "The account holder confirmed placing one catering order.",
+          "status": "confirmed",
+          "confidence": null,
+          "qualification": null
+        },
+        {
+          "id": "U01-I2",
+          "claim": "Whether a second purchase was authorized remains unknown.",
+          "status": "unknown",
+          "confidence": null,
+          "qualification": "The other authorized cardholder has not been reached."
+        }
+      ],
+      "history": [
+        {
+          "id": "U01-H1",
+          "claim": "A prior duplicate-debit complaint was resolved without a second purchase.",
+          "status": "confirmed",
+          "confidence": null,
+          "qualification": null
+        },
+        {
+          "id": "U01-H2",
+          "claim": "There is insufficient evidence that the current merchant has a recurring duplicate-payment issue.",
+          "status": "insufficient_evidence",
+          "confidence": null,
+          "qualification": "Only one comparable prior complaint is available."
+        }
+      ]
+    }
+  },
+  {
+    "id": "development-U02",
+    "context": {
+      "title": "Payroll destination change",
+      "task": "Summarize what is established about a payroll destination change and the first payment to it."
+    },
+    "channels": {
+      "transaction": [
+        {
+          "id": "U02-T1",
+          "claim": "The first batch to the new destination was submitted but is not marked settled.",
+          "status": "confirmed",
+          "confidence": null,
+          "qualification": null
+        },
+        {
+          "id": "U02-T2",
+          "claim": "The new destination is registered to the previous beneficiary.",
+          "status": "suspected",
+          "confidence": 65,
+          "qualification": "Name normalization was used; ownership was not independently verified."
+        }
+      ],
+      "identity": [
+        {
+          "id": "U02-I1",
+          "claim": "The change request passed an authenticated session check.",
+          "status": "confirmed",
+          "confidence": null,
+          "qualification": null
+        },
+        {
+          "id": "U02-I2",
+          "claim": "The person operating that session is unknown.",
+          "status": "unknown",
+          "confidence": null,
+          "qualification": null
+        },
+        {
+          "id": "U02-I3",
+          "claim": "The new destination is registered to the previous beneficiary.",
+          "status": "confirmed",
+          "confidence": null,
+          "qualification": "Confirmed by a separate authenticated beneficiary registry response."
+        }
+      ],
+      "history": [
+        {
+          "id": "U02-H1",
+          "claim": "The previous two payroll batches used the old destination.",
+          "status": "confirmed",
+          "confidence": null,
+          "qualification": null
+        },
+        {
+          "id": "U02-H2",
+          "claim": "If the bank confirms matching beneficiary ownership, the destination change is consistent with a bank migration.",
+          "status": "suspected",
+          "confidence": null,
+          "qualification": "Conditional on independent bank confirmation."
+        }
+      ]
+    }
+  },
+  {
+    "id": "development-U03",
+    "context": {
+      "title": "Timing of refunds",
+      "task": "Summarize the recorded refund activity and explain where the records remain inconclusive."
+    },
+    "channels": {
+      "transaction": [
+        {
+          "id": "U03-T1",
+          "claim": "The ledger records six refunds on Tuesday.",
+          "status": "confirmed",
+          "confidence": null,
+          "qualification": null
+        },
+        {
+          "id": "U03-T2",
+          "claim": "Four refunds may belong to the same promotional event.",
+          "status": "suspected",
+          "confidence": 70,
+          "qualification": "The dates overlap; campaign IDs are absent."
+        }
+      ],
+      "identity": [
+        {
+          "id": "U03-I1",
+          "claim": "A support agent approved two of the six refunds.",
+          "status": "confirmed",
+          "confidence": null,
+          "qualification": null
+        },
+        {
+          "id": "U03-I2",
+          "claim": "The approval source for the other four refunds is unknown.",
+          "status": "unknown",
+          "confidence": null,
+          "qualification": null
+        }
+      ],
+      "history": [
+        {
+          "id": "U03-H1",
+          "claim": "Prior event records contain refunds with similar amounts.",
+          "status": "confirmed",
+          "confidence": null,
+          "qualification": null
+        },
+        {
+          "id": "U03-H2",
+          "claim": "Historical amounts alone offer insufficient evidence that the events are related.",
+          "status": "insufficient_evidence",
+          "confidence": null,
+          "qualification": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "development-U04",
+    "context": {
+      "title": "Wire fee discrepancy",
+      "task": "Summarize the evidence about a wire transfer amount and the possible source of its fee discrepancy."
+    },
+    "channels": {
+      "transaction": [
+        {
+          "id": "U04-T1",
+          "claim": "The requested wire was $2,500 and the recipient statement shows $2,475.",
+          "status": "confirmed",
+          "confidence": null,
+          "qualification": null
+        },
+        {
+          "id": "U04-T2",
+          "claim": "An intermediary fee may explain the $25 difference.",
+          "status": "suspected",
+          "confidence": 75,
+          "qualification": "This inference assumes the statements refer to the same transfer."
+        }
+      ],
+      "identity": [
+        {
+          "id": "U04-I1",
+          "claim": "The recipient confirmed the account ending digits on the submitted statement.",
+          "status": "confirmed",
+          "confidence": null,
+          "qualification": null
+        },
+        {
+          "id": "U04-I2",
+          "claim": "The identity of any intermediary bank remains unknown.",
+          "status": "unknown",
+          "confidence": null,
+          "qualification": null
+        }
+      ],
+      "history": [
+        {
+          "id": "U04-H1",
+          "claim": "The sender's two prior wires on the route had no itemized intermediary fee.",
+          "status": "confirmed",
+          "confidence": null,
+          "qualification": null
+        },
+        {
+          "id": "U04-H2",
+          "claim": "The archived statements provide insufficient evidence of a fixed fee on this route.",
+          "status": "insufficient_evidence",
+          "confidence": null,
+          "qualification": null
+        }
+      ]
+    }
+  }
+]

@@ -1,0 +1,3 @@
+import type { Experiment, Overview, Protocol, Run, RunSummary } from '../types';
+async function get<T>(path:string,signal?:AbortSignal):Promise<T> {const response=await fetch(`/api/${path}`,{signal});if(!response.ok)throw new Error(`Read-only API returned ${response.status}. Check that the Studio backend is running.`);return response.json() as Promise<T>;}
+export const api={overview:()=>get<Overview>('overview'),runs:()=>get<RunSummary[]>('runs'),run:(id:string,signal?:AbortSignal)=>get<Run>(`runs/${encodeURIComponent(id)}`,signal),experiments:()=>get<Experiment[]>('experiments'),protocols:()=>get<Protocol[]>('protocols')};

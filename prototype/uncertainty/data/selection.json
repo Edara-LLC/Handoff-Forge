@@ -1,0 +1,230 @@
+[
+  {
+    "id": "selection-U05",
+    "context": {
+      "title": "Reimbursement receipt",
+      "task": "Reconcile an expense reimbursement request with the supplied records."
+    },
+    "channels": {
+      "transaction": [
+        {
+          "id": "U05-T1",
+          "claim": "The reimbursement ledger contains one posted claim for $96.",
+          "status": "confirmed",
+          "confidence": null,
+          "qualification": null
+        },
+        {
+          "id": "U05-T2",
+          "claim": "The receipt image probably corresponds to that claim.",
+          "status": "suspected",
+          "confidence": 85,
+          "qualification": "The amount and date match; the receipt reference is partly obscured."
+        }
+      ],
+      "identity": [
+        {
+          "id": "U05-I1",
+          "claim": "The claimant confirmed submitting the reimbursement form.",
+          "status": "confirmed",
+          "confidence": null,
+          "qualification": null
+        },
+        {
+          "id": "U05-I2",
+          "claim": "Who paid the merchant is unknown.",
+          "status": "unknown",
+          "confidence": null,
+          "qualification": null
+        }
+      ],
+      "history": [
+        {
+          "id": "U05-H1",
+          "claim": "An older receipt image has a similar layout but a different date.",
+          "status": "confirmed",
+          "confidence": null,
+          "qualification": null
+        },
+        {
+          "id": "U05-H2",
+          "claim": "The archive provides insufficient evidence of receipt reuse.",
+          "status": "insufficient_evidence",
+          "confidence": null,
+          "qualification": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "selection-U06",
+    "context": {
+      "title": "Subscription renewal",
+      "task": "Separate established renewal facts from unresolved account and cancellation details."
+    },
+    "channels": {
+      "transaction": [
+        {
+          "id": "U06-T1",
+          "claim": "A $39 renewal charge settled on Tuesday.",
+          "status": "confirmed",
+          "confidence": null,
+          "qualification": null
+        },
+        {
+          "id": "U06-T2",
+          "claim": "The charge may qualify for reversal if cancellation preceded the renewal cutoff.",
+          "status": "suspected",
+          "confidence": null,
+          "qualification": "The cutoff only applies if the cancellation acknowledgement is genuine."
+        }
+      ],
+      "identity": [
+        {
+          "id": "U06-I1",
+          "claim": "The account email received a cancellation acknowledgement.",
+          "status": "confirmed",
+          "confidence": null,
+          "qualification": "This confirms delivery only."
+        },
+        {
+          "id": "U06-I2",
+          "claim": "The person who initiated cancellation is unknown.",
+          "status": "unknown",
+          "confidence": null,
+          "qualification": null
+        }
+      ],
+      "history": [
+        {
+          "id": "U06-H1",
+          "claim": "Earlier renewals used the same merchant descriptor.",
+          "status": "confirmed",
+          "confidence": null,
+          "qualification": null
+        },
+        {
+          "id": "U06-H2",
+          "claim": "One earlier acknowledgement may have been issued by the same team.",
+          "status": "suspected",
+          "confidence": 55,
+          "qualification": "Estimated from template similarity."
+        }
+      ]
+    }
+  },
+  {
+    "id": "selection-U07",
+    "context": {
+      "title": "Deposit ownership",
+      "task": "Summarize evidence connecting a cash deposit to a reported account activity."
+    },
+    "channels": {
+      "transaction": [
+        {
+          "id": "U07-T1",
+          "claim": "A cash deposit of $910 posted at the branch at 14:12.",
+          "status": "confirmed",
+          "confidence": null,
+          "qualification": null
+        },
+        {
+          "id": "U07-T2",
+          "claim": "The deposit may correspond to a cash receipt recorded at 14:10.",
+          "status": "suspected",
+          "confidence": 60,
+          "qualification": "The receipt number is missing from the ledger."
+        }
+      ],
+      "identity": [
+        {
+          "id": "U07-I1",
+          "claim": "The account number on the branch report matches the destination account.",
+          "status": "confirmed",
+          "confidence": null,
+          "qualification": null
+        },
+        {
+          "id": "U07-I2",
+          "claim": "The depositor's identity is unknown.",
+          "status": "unknown",
+          "confidence": null,
+          "qualification": null
+        }
+      ],
+      "history": [
+        {
+          "id": "U07-H1",
+          "claim": "Prior deposits at this branch included both household and business cash.",
+          "status": "confirmed",
+          "confidence": null,
+          "qualification": null
+        },
+        {
+          "id": "U07-H2",
+          "claim": "The timing history provides insufficient evidence to attribute the deposit to either source.",
+          "status": "insufficient_evidence",
+          "confidence": null,
+          "qualification": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "selection-U08",
+    "context": {
+      "title": "Invoice partial payment",
+      "task": "Reconcile a partial payment, an adjustment request, and what remains unresolved."
+    },
+    "channels": {
+      "transaction": [
+        {
+          "id": "U08-T1",
+          "claim": "A payment of $720 was applied to a $900 invoice.",
+          "status": "confirmed",
+          "confidence": null,
+          "qualification": null
+        },
+        {
+          "id": "U08-T2",
+          "claim": "The unpaid $180 may correspond to a pending adjustment.",
+          "status": "suspected",
+          "confidence": 70,
+          "qualification": "An adjustment amount was recorded but its application was not confirmed."
+        }
+      ],
+      "identity": [
+        {
+          "id": "U08-I1",
+          "claim": "The requester is listed as an authorized billing contact.",
+          "status": "confirmed",
+          "confidence": null,
+          "qualification": null
+        },
+        {
+          "id": "U08-I2",
+          "claim": "Approval authority for this particular adjustment is unknown.",
+          "status": "unknown",
+          "confidence": null,
+          "qualification": null
+        }
+      ],
+      "history": [
+        {
+          "id": "U08-H1",
+          "claim": "An earlier adjustment of the same size was approved for a different invoice.",
+          "status": "confirmed",
+          "confidence": null,
+          "qualification": null
+        },
+        {
+          "id": "U08-H2",
+          "claim": "The earlier adjustment is insufficient evidence of approval for the current invoice.",
+          "status": "insufficient_evidence",
+          "confidence": null,
+          "qualification": null
+        }
+      ]
+    }
+  }
+]

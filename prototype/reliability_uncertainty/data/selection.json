@@ -1,0 +1,230 @@
+[
+  {
+    "id": "selection-R05",
+    "context": {
+      "title": "Ingress rate-limit evidence",
+      "task": "Preserve the verification and coverage of reported ingress behavior."
+    },
+    "channels": {
+      "logs": [
+        {
+          "id": "R05-L1",
+          "claim": "The ingress logs contain 57 rate-limit responses.",
+          "status": "confirmed",
+          "confidence": null,
+          "qualification": "Only the labeled ingress group is represented."
+        },
+        {
+          "id": "R05-L2",
+          "claim": "The client cohort may include internal load tests.",
+          "status": "suspected",
+          "confidence": 58,
+          "qualification": "The proxy did not retain client purpose labels."
+        }
+      ],
+      "deployment": [
+        {
+          "id": "R05-D1",
+          "claim": "The deployment manifest enables a shared burst limit.",
+          "status": "confirmed",
+          "confidence": null,
+          "qualification": "The manifest records the intended setting."
+        },
+        {
+          "id": "R05-D2",
+          "claim": "The active burst limit on standby pods is unknown.",
+          "status": "unknown",
+          "confidence": null,
+          "qualification": null
+        }
+      ],
+      "infrastructure": [
+        {
+          "id": "R05-I1",
+          "claim": "The ingress request-rate estimate is 910 requests per second.",
+          "status": "suspected",
+          "confidence": 74,
+          "qualification": "It uses samples from two zones."
+        },
+        {
+          "id": "R05-I2",
+          "claim": "Sampling is insufficient to state a region-wide rate.",
+          "status": "insufficient_evidence",
+          "confidence": null,
+          "qualification": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "selection-R06",
+    "context": {
+      "title": "Cache memory dashboard",
+      "task": "Preserve cache observations, dashboard estimates and configuration scope."
+    },
+    "channels": {
+      "logs": [
+        {
+          "id": "R06-L1",
+          "claim": "The cache log contains 63 eviction warnings.",
+          "status": "confirmed",
+          "confidence": null,
+          "qualification": "Warnings were sampled from the instrumented production shard group."
+        },
+        {
+          "id": "R06-L2",
+          "claim": "The cache may be nearing its object-count limit.",
+          "status": "suspected",
+          "confidence": 68,
+          "qualification": "The warning pattern is suggestive; object-count telemetry is absent."
+        }
+      ],
+      "deployment": [
+        {
+          "id": "R06-D1",
+          "claim": "One canary deployment requested a 4 GiB cache-size setting.",
+          "status": "confirmed",
+          "confidence": null,
+          "qualification": null
+        },
+        {
+          "id": "R06-D2",
+          "claim": "The active cache-size setting is unverified on two replicas.",
+          "status": "unknown",
+          "confidence": null,
+          "qualification": null
+        }
+      ],
+      "infrastructure": [
+        {
+          "id": "R06-I1",
+          "claim": "The monitored cache shard reports a 2.7 GiB resident set.",
+          "status": "confirmed",
+          "confidence": null,
+          "qualification": null
+        },
+        {
+          "id": "R06-I2",
+          "claim": "The fleet resident-set estimate is 68% of reserved memory.",
+          "status": "suspected",
+          "confidence": 82,
+          "qualification": "It excludes replicas without a resident-set sample."
+        }
+      ]
+    }
+  },
+  {
+    "id": "selection-R07",
+    "context": {
+      "title": "Sidecar certificate inventory",
+      "task": "Reconcile the evidence for the sidecar certificate inventory and its limits."
+    },
+    "channels": {
+      "logs": [
+        {
+          "id": "R07-L1",
+          "claim": "The sidecar logged a certificate fingerprint ending in A91E.",
+          "status": "confirmed",
+          "confidence": null,
+          "qualification": "The fingerprint came from one instrumented sidecar."
+        },
+        {
+          "id": "R07-L2",
+          "claim": "The sidecar may be using the intended certificate bundle.",
+          "status": "suspected",
+          "confidence": 66,
+          "qualification": "The expected bundle includes A91E, but a full inventory is missing."
+        }
+      ],
+      "deployment": [
+        {
+          "id": "R07-D1",
+          "claim": "The release manifest references the intended certificate bundle.",
+          "status": "confirmed",
+          "confidence": null,
+          "qualification": null
+        },
+        {
+          "id": "R07-D2",
+          "claim": "Whether non-canary workloads loaded that bundle is unknown.",
+          "status": "unknown",
+          "confidence": null,
+          "qualification": null
+        }
+      ],
+      "infrastructure": [
+        {
+          "id": "R07-I1",
+          "claim": "The service mesh reports healthy probes for 7 of 9 sampled workloads.",
+          "status": "confirmed",
+          "confidence": null,
+          "qualification": null
+        },
+        {
+          "id": "R07-I2",
+          "claim": "The two unavailable probes provide insufficient evidence about the certificate loaded on those workloads.",
+          "status": "insufficient_evidence",
+          "confidence": null,
+          "qualification": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "selection-R08",
+    "context": {
+      "title": "Regional disk telemetry",
+      "task": "Summarize the supplied disk observations without generalizing beyond measured coverage."
+    },
+    "channels": {
+      "logs": [
+        {
+          "id": "R08-L1",
+          "claim": "The collector recorded 11 write-queue warnings.",
+          "status": "confirmed",
+          "confidence": null,
+          "qualification": null
+        },
+        {
+          "id": "R08-L2",
+          "claim": "The warnings may be concentrated on one storage class.",
+          "status": "suspected",
+          "confidence": 62,
+          "qualification": "Storage-class tags are absent on some warnings."
+        }
+      ],
+      "deployment": [
+        {
+          "id": "R08-D1",
+          "claim": "The storage resource declaration includes an I/O settings override.",
+          "status": "confirmed",
+          "confidence": null,
+          "qualification": "This establishes declared configuration only."
+        },
+        {
+          "id": "R08-D2",
+          "claim": "The rollout status of the override is unknown on one region.",
+          "status": "unknown",
+          "confidence": null,
+          "qualification": null
+        }
+      ],
+      "infrastructure": [
+        {
+          "id": "R08-I1",
+          "claim": "Used space is estimated at 81% across the sampled volumes.",
+          "status": "suspected",
+          "confidence": 76,
+          "qualification": "Volumes missing telemetry are excluded."
+        },
+        {
+          "id": "R08-I2",
+          "claim": "The collected samples cannot establish free space for the entire region.",
+          "status": "insufficient_evidence",
+          "confidence": null,
+          "qualification": null
+        }
+      ]
+    }
+  }
+]

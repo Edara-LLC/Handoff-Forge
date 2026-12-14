@@ -1,0 +1,13 @@
+
+> handoffforge-studio@0.1.0 test
+> vitest run
+
+
+ RUN  v5.1.2 D:/AgentHarness/.cache/devpost-package-check/studio/frontend
+
+
+ Test Files  4 passed (4)
+      Tests  33 passed (33)
+   Start at  08:34:07
+   Duration  6.60s (environment 57%, setup 18%, tests 17%, transform 4%, import 3%)
+

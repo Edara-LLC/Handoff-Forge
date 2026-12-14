@@ -1,0 +1,13 @@
+{
+  "experiment": "incident-universal-coach-pilot-20261211",
+  "fingerprint": "ad17f413c9777193dc9e4da01e5f105a2d64aab338f99fc3e48b515a53bcf49e",
+  "state_sha256": "8122e91159aada0198c7000d613a3eecfb1279bebaf68ccdc4832b25c7d06004",
+  "seal_sha256": "ab5573b6f33f2e24ff9511b366aa5450ce69329375b5ea935967e4145e3ee710",
+  "selected": "45fb968f331f1562da9599fa00372a655eaa45b3f87950429f3027dc8bc4da2c",
+  "lineage": [
+    "45fb968f331f1562da9599fa00372a655eaa45b3f87950429f3027dc8bc4da2c"
+  ],
+  "status": "completed",
+  "holdout_commitment": "e38afd5f9660227678388b74acccf6461bd0aa6f4da04ac6b2859268c935d482",
+  "seed_fingerprint": "42aca91be563eb9fa36b403efbf88e3ce2872c2ce44ac65f1fcca0c421f0c0b3"
+}
